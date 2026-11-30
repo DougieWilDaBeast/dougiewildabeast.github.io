@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support WillToForge</title>
+<meta name="description" content="Ways to support the one-person maker behind Eisenhower Matrix and the other WillToForge apps: a tip of any amount, Pro, or a rating.">
+<link rel="canonical" href="https://willtoforge.com/support/">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32">
+<link rel="icon" href="/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta name="theme-color" content="#1b1e20">
+<meta property="og:title" content="Support WillToForge">
+<meta property="og:description" content="Small apps with no ads and no tracking, made by one person in Ireland. Tip any amount if they help you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://willtoforge.com/support/">
+<meta property="og:image" content="https://willtoforge.com/img/og-1200x630.png">
+<link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sora";src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Noto Sans Ogham";src:url(/fonts/noto-sans-ogham.woff2) format("woff2");unicode-range:U+1680-169C;font-display:block}
+:root{--stone:#24282b;--stone-deep:#1b1e20;--card:#2b2f33;--line:#3a3f44;--sand:#e9d8b4;--cream:#f3ead7;--mute:#b9ad97;--dim:#8d8577}
+*{box-sizing:border-box}
+html{background:var(--stone-deep)}
+body{margin:0;color:var(--cream);background:radial-gradient(ellipse 120% 70% at 50% 0%,#33383d 0%,var(--stone) 45%,var(--stone-deep) 100%) no-repeat;min-height:100vh;font:17px/1.65 Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:var(--sand);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
+.ogham{font-family:"Noto Sans Ogham";color:var(--sand);white-space:nowrap;line-height:1}
+header{padding:64px 0 8px;text-align:center}
+.mark{font-size:46px;display:inline-block;writing-mode:vertical-lr;transform:rotate(180deg);margin:0 0 18px}
+.name{font:400 clamp(52px,12vw,84px)/1 "Instrument Serif",Georgia,serif;margin:6px 0 0;letter-spacing:.5px}
+.fullname{font-size:clamp(22px,5.4vw,36px);margin:20px auto 0;overflow:hidden;max-width:100%}
+h1{font:400 clamp(28px,6vw,38px)/1.2 "Instrument Serif",Georgia,serif;margin:40px 0 12px;text-wrap:balance;color:var(--cream)}
+p.lead{font-size:18px;color:var(--mute);margin:0 auto;max-width:560px}
+h2{font:600 13px Sora,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:56px 0 14px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.app{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--cream);transition:border-color .15s}
+.app:hover{border-color:var(--sand)}
+.app img{width:72px;height:72px;border-radius:17px;flex:none}
+.app b{display:block;font:400 26px/1.15 "Instrument Serif",Georgia,serif}
+.app span{display:block;color:var(--mute);margin:6px 0 10px;font-size:16px}
+.app em{font-style:normal;font-weight:600;color:var(--sand);font-size:15px}
+ul{padding-left:20px;margin:0;color:var(--cream)}li{margin:8px 0}li::marker{color:var(--sand)}
+.note{color:var(--dim);font-size:14px;margin-top:10px}
+.intro{color:var(--mute);margin:0 0 16px}
+.projects{display:grid;gap:12px}
+footer{margin:64px 0 40px;color:var(--dim);font-size:14px;text-align:center}
+footer .ogham{font-size:18px;display:block;margin-bottom:14px}
+h3{font:400 24px/1.25 "Instrument Serif",Georgia,serif;margin:28px 0 6px;color:var(--cream)}
+p{margin:0 0 14px}
+.back{display:inline-block;margin:32px 0 0;font-size:15px}
+.btn{display:inline-block;background:var(--sand);color:var(--stone-deep);font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;margin:4px 0 10px}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/">&larr; WillToForge</a>
+<h1>Support WillToForge</h1>
+<p class="lead" style="margin:0">The apps are made by one person in Ireland, with no ads, no tracking and no subscriptions. If one of them helps you and you'd like to give something back, here are the ways. All of them are optional, and none of them changes how the apps work for you.</p>
+
+<h2>Leave a tip, any amount</h2>
+<p>Choose your own amount, once or whenever you like. It's a thank-you, so it doesn't unlock anything in the apps.</p>
+<p><a class="btn" id="tip-link" href="https://ko-fi.com/willtoforge" rel="noopener">Tip on Ko-fi</a></p>
+<p class="note">Payments are handled by Ko-fi and its payment partners, so your card details never reach me. Ko-fi may show your name and message publicly unless you choose to keep them private there.</p>
+
+<h2>Inside the app</h2>
+<p>From the next update of Eisenhower Matrix, you can also leave a tip through Google Play or the App Store: open Settings, then Support the developer. Buying Pro, a single optional payment, supports the app too.</p>
+
+<h2>Free ways to help</h2>
+<ul>
+<li>Rate or review the app on <a href="https://play.google.com/store/apps/details?id=com.willjkdouglas.eisenhower_matrix">Google Play</a>.</li>
+<li>Tell a friend who juggles too many to-dos.</li>
+<li>Send ideas or bugs to <a href="mailto:eisenhower.mtrx@gmail.com">eisenhower.mtrx@gmail.com</a>. Many features in the app started as an email.</li>
+</ul>
+
+<footer><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span>WillToForge, Ireland. <a href="/about/">About</a>. Google Play is a trademark of Google LLC.</footer>
+</div>
+</body>
+</html>
