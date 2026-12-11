@@ -6,7 +6,7 @@ Home page for WillToForge, served by GitHub Pages from `main` at https://willtof
 - `CNAME`: sets the custom domain. Because this is the account's user site, every other Pages site on the account is served under the same domain, for example `eisenhower-matrix` at https://willtoforge.com/eisenhower-matrix/
 - `robots.txt`, `sitemap.xml`: for search engines (`sitemap.xml` is written by `_projects/build.py`)
 
-To add an app: copy the `.app` card in `index.html` and add the app's sitemap to `robots.txt`.
+To add an app: copy the `.app` card in `index.html` and add the app's sitemap to `robots.txt`. An app whose page comes from a showcase repo (Burnpage at `/burnpage/`) is instead listed in `_projects/projects.json` with `"section": "apps"`; `build.py` writes its card between the `apps:start` and `apps:end` markers.
 
 ## Projects
 
