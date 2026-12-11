@@ -1,6 +1,23 @@
 {
   "projects": [
     {
+      "slug": "burnpage",
+      "repo": "burn-notes-public",
+      "section": "apps",
+      "title": "Burnpage: Write and Burn",
+      "tagline": "A private writing app: type it, say it or write it by hand, then keep the page or watch your words burn away for good.",
+      "status": "Coming soon to Android and iPhone",
+      "card": {
+        "image": "icon.png",
+        "box": [
+          0,
+          0,
+          512,
+          512
+        ]
+      }
+    },
+    {
       "slug": "earth-kings",
       "repo": "earth-kings-public",
       "title": "Earth Kings",

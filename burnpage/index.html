@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burnpage: Write and Burn: A private writing app · WillToForge</title>
+<meta name="description" content="A private writing app: type it, say it or write it by hand, then keep the page or watch your words burn away for good.">
+<link rel="canonical" href="https://willtoforge.com/burnpage/">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32">
+<link rel="icon" href="/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta name="theme-color" content="#1b1e20">
+<meta property="og:title" content="Burnpage: Write and Burn · WillToForge">
+<meta property="og:description" content="A private writing app: type it, say it or write it by hand, then keep the page or watch your words burn away for good.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://willtoforge.com/burnpage/">
+<meta property="og:image" content="https://willtoforge.com/burnpage/img/card.png">
+<link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/_projects/project.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/" class="home"><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span>WillToForge</a><span class="crumb">Apps</span></nav>
+<header>
+<h1>Burnpage: Write and Burn</h1>
+<p class="status">Coming soon to Android and iPhone</p>
+</header>
+<article>
+<p align="center">
+  <img src="img/five-screens.png" width="100%" alt="Five Burnpage screens with a made-up note: the note typed on a plain dark page with Keep and Burn buttons; the Let it burn sheet with five materials (paper, parchment, notebook, leaf, wood), Slow, Natural and Fast, a fire sound switch and Light it; then three moments of the same paper page burning, from a small ring of flame near the bottom to a wide charred hole eating through the words">
+</p>
+
+<p><strong>A private writing app for the things you need to get out of your head. Type it, say it or write
+it by hand, then keep the page or watch it burn away for good.</strong> The burn is the point: your own
+words on a real-looking page of paper, parchment, notebook, leaf or wood, catching, charring and
+turning to ash. When it is gone, it is gone.</p>
+<p>It is not a messaging app. Nothing is sent to anyone, and there is no account.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>Write freely.</strong> A clean, quiet page. Type, speak (the phone turns speech into text on the phone
+  itself, and no audio is kept), write or draw with a finger or stylus, and add emoji. Long notes
+  split into pages.</li>
+<li><strong>Keep it or burn it.</strong> Kept notes stay on the phone. <strong>Burn…</strong> asks how it should go: the
+  material and the speed, Slow, Natural or Fast.</li>
+<li><strong>Light it yourself.</strong> Hold a finger on the page and it heats, browns, then catches where you
+  touched. A second touch starts a second fire.</li>
+<li><strong>A burn that behaves like fire.</strong> An uneven front, scorch ahead of it, a glowing ember rim,
+  flames, smoke, sparks and ash, and a crackle that follows the flames. Each material burns in its
+  own way. Letters disappear only where the page under them has burned.</li>
+<li><strong>Pause, and the fire dies down.</strong> The flames settle and the embers cool. Then carry on from the
+  same edge, or keep what is left. A part-burned page keeps its damage and can be burned further,
+  never repaired.</li>
+<li><strong>Quick burn</strong> from the home screen: hold a note and burn it the way you last chose.</li>
+</ul>
+<h2 id="private-by-design">Private by design</h2>
+<ul>
+<li><strong>No account, no ads, no tracking, no analytics.</strong> Notes never leave the phone.</li>
+<li><strong>Burning is permanent, not a delete button.</strong> Every note is encrypted with its own key, kept in
+  the phone's secure storage and never backed up. A burn destroys the key first, so whatever bytes
+  are left behind can no longer be read. A page that starts burning is re-encrypted straight away,
+  so closing the app halfway cannot bring burned words back.</li>
+<li><strong>Screenshots are allowed.</strong> The app says plainly that a screenshot is a copy outside it.</li>
+<li><a href="https://willtoforge.com/burn-privacy-policy/privacy/">Privacy policy</a> and
+  <a href="https://willtoforge.com/burn-privacy-policy/terms/">terms</a>.</li>
+</ul>
+<h2 id="free-and-pro">Free and Pro</h2>
+<p>Generous by default. <strong>Free forever:</strong> typing, voice, handwriting and emoji, unlimited kept notes
+and pages, the whole burn at Slow, Natural and Fast, and two materials.</p>
+<p><strong>Pro</strong> adds every material, now and later, and a speed slider you can move before or during a
+burn. Every new user gets Pro free for a week, then one more free week. After that it is a single
+one-time unlock (EUR 3.99), with no subscription. Without it you keep your two favourite materials.</p>
+<h2 id="how-it-is-built">How it is built</h2>
+<ul>
+<li><strong>React Native and Expo</strong>, one code base for Android and iPhone.</li>
+<li><strong>The burn is one GPU shader</strong> (Skia), drawing paper, ink, scorch, char, the hot rim, flames,
+  smoke, embers and ash in a single pass. The same "when does the fire reach this point" formula
+  runs in the shader and in the app, so the letters that vanish are exactly the ones the fire
+  reached.</li>
+<li><strong>Studied from real fire.</strong> The look was tuned against frame-by-frame studies of real paper and
+  wood burning, and the material and char textures were made with an image model and then tuned by
+  hand.</li>
+<li><strong>Tested off the phone.</strong> Over a hundred unit tests cover the burn field, page layout, the pause
+  sequence, handwriting, the encrypted store and the free weeks, and burn frames can be rendered on
+  a computer to check a change before it reaches a phone.</li>
+</ul>
+<h2 id="where-it-is">Where it is</h2>
+<p>Being tested on a Samsung Galaxy S25. On Android it is going into closed testing on Google Play,
+and on iPhone into TestFlight. Not yet on the stores.</p>
+<h2 id="how-it-was-made">How it was made</h2>
+<p>Designed by Will Douglas and built with AI coding assistants. Part of WillToForge's privacy-first
+apps, alongside <a href="https://willtoforge.com/eisenhower-matrix/">Eisenhower Matrix</a>.</p>
+</article>
+<aside class="repo">
+<p>The code is kept private. This page is also on GitHub at <a href="https://github.com/DougieWilDaBeast/burn-notes-public">DougieWilDaBeast/burn-notes-public</a>. All rights reserved.</p>
+</aside>
+<footer><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span><a href="/">WillToForge</a> · <a href="mailto:hello@willtoforge.com">hello@willtoforge.com</a></footer>
+</div>
+</body>
+</html>

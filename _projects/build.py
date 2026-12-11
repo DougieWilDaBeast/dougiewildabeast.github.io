@@ -78,7 +78,7 @@ def page(p: dict, body_html: str) -> str:
     return TEMPLATE.format(
         title=t, tagline=tag, tagline_short=html.escape(short), url=url, repo=repo,
         repo_short=f"{OWNER}/{p['repo']}", status=html.escape(p["status"]), body=body_html,
-        play=play_html(p),
+        play=play_html(p), crumb="Apps" if p.get("section") == "apps" else "Projects",
     )
 
 
@@ -139,16 +139,18 @@ def main() -> None:
         (out / "index.html").write_text(page(p, body_html), encoding="utf-8")
         print(f"built /{p['slug']}/")
 
-    # Home page cards, between the markers.
+    # Home page cards, between the markers. An entry with "section": "apps" is an app to
+    # download (it keeps the no accounts, no tracking promise) and goes under Apps instead.
     index = ROOT / "index.html"
     text = index.read_text(encoding="utf-8")
-    cards = "\n".join(card_html(p) for p in cfg["projects"])
-    new, n = re.subn(r"<!-- projects:start -->.*?<!-- projects:end -->",
-                     lambda m: f"<!-- projects:start -->\n{cards}\n<!-- projects:end -->",
-                     text, flags=re.S)
-    if n != 1:
-        sys.exit("index.html: projects markers not found")
-    index.write_text(new, encoding="utf-8")
+    for section in ("projects", "apps"):
+        cards = "\n".join(card_html(p) for p in cfg["projects"] if p.get("section", "projects") == section)
+        text, n = re.subn(rf"<!-- {section}:start -->.*?<!-- {section}:end -->",
+                          lambda m: f"<!-- {section}:start -->\n{cards}\n<!-- {section}:end -->",
+                          text, flags=re.S)
+        if n != 1:
+            sys.exit(f"index.html: {section} markers not found")
+    index.write_text(text, encoding="utf-8")
 
     # Sitemap: the home page plus each project page.
     urls = [f"{SITE}/"] + [f"{SITE}/{p['slug']}/" for p in cfg["projects"]]
@@ -183,7 +185,7 @@ TEMPLATE = """<!doctype html>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="/" class="home"><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span>WillToForge</a><span class="crumb">Projects</span></nav>
+<nav><a href="/" class="home"><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span>WillToForge</a><span class="crumb">{crumb}</span></nav>
 <header>
 <h1>{title}</h1>
 <p class="status">{status}</p>{play}
