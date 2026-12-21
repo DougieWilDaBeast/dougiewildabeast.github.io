@@ -23,6 +23,8 @@ pip install markdown pillow
 python3 _projects/build.py
 ```
 
+A repo that lives in an organisation needs an `owner` in its entry. `/brick/` is a small redirect to `/bollard/`, the app's name since December 2026.
+
 The words come from the showcase repos, so change them there and rebuild. The project pages never link to private sites.
 
 Contact: hello@willtoforge.com

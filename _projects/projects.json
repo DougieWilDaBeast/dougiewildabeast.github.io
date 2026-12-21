@@ -58,9 +58,10 @@
       }
     },
     {
-      "slug": "brick",
+      "slug": "bollard",
+      "owner": "WillToForge",
       "repo": "brick-launcher-public",
-      "title": "Brick",
+      "title": "Bollard",
       "tagline": "An Android home screen that turns a smartphone into a calm, sleep-first device: seven keys, one digest, and an AI that waits until you ask.",
       "status": "In daily use",
       "card": {
