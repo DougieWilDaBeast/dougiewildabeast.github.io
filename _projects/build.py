@@ -73,11 +73,12 @@ def render(md_text: str) -> str:
 def page(p: dict, body_html: str) -> str:
     t, tag = html.escape(p["title"]), html.escape(p["tagline"])
     url = f"{SITE}/{p['slug']}/"
-    repo = f"https://github.com/{OWNER}/{p['repo']}"
+    owner = p.get("owner", OWNER)  # for a repo that lives in an organisation
+    repo = f"https://github.com/{owner}/{p['repo']}"
     short = re.split(r"[:.,]", p["tagline"])[0]
     return TEMPLATE.format(
         title=t, tagline=tag, tagline_short=html.escape(short), url=url, repo=repo,
-        repo_short=f"{OWNER}/{p['repo']}", status=html.escape(p["status"]), body=body_html,
+        repo_short=f"{owner}/{p['repo']}", status=html.escape(p["status"]), body=body_html,
         play=play_html(p), crumb="Apps" if p.get("section") == "apps" else "Projects",
     )
 
@@ -116,7 +117,7 @@ def main() -> None:
         src = Path(tmp.name)
         for p in cfg["projects"]:
             subprocess.run(["git", "clone", "-q", "--depth", "1",
-                            f"https://github.com/{OWNER}/{p['repo']}.git", str(src / p["repo"])],
+                            f"https://github.com/{p.get('owner', OWNER)}/{p['repo']}.git", str(src / p["repo"])],
                            check=True)
     today = datetime.date.today().isoformat()
     for p in cfg["projects"]:
