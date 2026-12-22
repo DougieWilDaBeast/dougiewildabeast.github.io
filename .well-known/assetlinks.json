@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.willjkdouglas.eisenhower_matrix",
+      "sha256_cert_fingerprints": [
+        "48:6C:90:B1:EB:6A:3B:FE:74:4F:25:22:B1:64:C1:7B:DD:07:59:DE:7D:8B:61:03:18:01:5A:CB:42:AC:93:00"
+      ]
+    }
+  }
+]
