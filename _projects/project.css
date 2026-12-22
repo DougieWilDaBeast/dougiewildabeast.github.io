@@ -38,3 +38,4 @@ aside.repo{margin:56px 0 0;padding:18px 20px;background:var(--card);border:1px s
 aside.repo p{margin:0}
 footer{margin:48px 0 40px;color:var(--dim);font-size:14px;text-align:center}
 footer .ogham{font-size:18px;display:block;margin-bottom:14px}
+video.film{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:32px 0 0;border-radius:12px;background:#000}

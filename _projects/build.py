@@ -79,7 +79,7 @@ def page(p: dict, body_html: str) -> str:
     return TEMPLATE.format(
         title=t, tagline=tag, tagline_short=html.escape(short), url=url, repo=repo,
         repo_short=f"{owner}/{p['repo']}", status=html.escape(p["status"]), body=body_html,
-        play=play_html(p), crumb="Apps" if p.get("section") == "apps" else "Projects",
+        play=play_html(p), film=video_html(p), crumb="Apps" if p.get("section") == "apps" else "Projects",
     )
 
 
@@ -89,6 +89,16 @@ def play_html(p: dict) -> str:
         return ""
     return (f'\n<p class="play"><a class="btn" href="{html.escape(link["url"])}">'
             f'{html.escape(link["label"])}</a></p>')
+
+
+def video_html(p: dict) -> str:
+    """The project's film, served from /media/ (kept outside /<slug>/, which is rebuilt)."""
+    v = p.get("video")
+    if not v:
+        return ""
+    return (f'\n<video class="film" controls playsinline preload="none" poster="{html.escape(v["poster"])}" '
+            f'width="1280" height="720" aria-label="{html.escape(v["label"])}">'
+            f'<source src="{html.escape(v["src"])}" type="video/mp4"></video>')
 
 
 def card_html(p: dict) -> str:
@@ -190,7 +200,7 @@ TEMPLATE = """<!doctype html>
 <header>
 <h1>{title}</h1>
 <p class="status">{status}</p>{play}
-</header>
+</header>{film}
 <article>
 {body}
 </article>

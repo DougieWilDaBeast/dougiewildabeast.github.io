@@ -19,6 +19,11 @@
       "link": {
         "url": "https://apps.apple.com/app/id6846055578",
         "label": "Download on the App Store"
+      },
+      "video": {
+        "src": "/media/burnpage/trailer.mp4",
+        "poster": "/media/burnpage/trailer.jpg",
+        "label": "Burnpage trailer, 31 seconds, with fire sounds and no speech"
       }
     },
     {
