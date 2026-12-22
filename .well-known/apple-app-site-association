@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["932Y2NH29Q.com.willtoforge.eisenhowermatrix"],
+        "components": [
+          { "/": "/eisenhower-matrix/task/*", "comment": "A task sent from the Eisenhower Matrix app" }
+        ]
+      }
+    ]
+  }
+}
