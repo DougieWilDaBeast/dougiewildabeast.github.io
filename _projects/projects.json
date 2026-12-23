@@ -1,10 +1,22 @@
 {
+  "home_lastmod": "2026-12-23",
+  "pages": [
+    {
+      "path": "/about/",
+      "lastmod": "2026-12-23"
+    },
+    {
+      "path": "/support/",
+      "lastmod": "2026-12-23"
+    }
+  ],
   "projects": [
     {
       "slug": "burnpage",
       "repo": "burn-notes-public",
       "section": "apps",
       "title": "Burnpage: Write and Burn",
+      "page_title": "Burnpage: Write and Burn, a private writing app",
       "tagline": "A private writing app: type it, say it or write it by hand, then keep the page or watch your words burn away for good.",
       "status": "On iPhone now, Android soon",
       "card": {
@@ -18,18 +30,31 @@
       },
       "link": {
         "url": "https://apps.apple.com/app/id6846055578",
-        "label": "Download on the App Store"
+        "label": "Download on the App Store",
+        "note": "In EU countries it isn't in the App Store yet. It follows once Apple finishes its checks."
       },
       "video": {
         "src": "/media/burnpage/trailer.mp4",
         "poster": "/media/burnpage/trailer.jpg",
         "label": "Burnpage trailer, 31 seconds, with fire sounds and no speech"
+      },
+      "schema": {
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS",
+        "installUrl": "https://apps.apple.com/app/id6846055578",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
       }
     },
     {
       "slug": "earth-kings",
+      "owner": "douglas-brothers-projects",
       "repo": "earth-kings-public",
       "title": "Earth Kings",
+      "page_title": "Earth Kings: a tactical RPG where death is final",
       "tagline": "A tactical RPG in a hostile world where characters die for good, made by two brothers in Godot.",
       "status": "Playable in your browser",
       "card": {
@@ -50,6 +75,7 @@
       "slug": "skill-engine",
       "repo": "skill-engine-public",
       "title": "Skill Engine",
+      "page_title": "Skill Engine: a real-life RPG for real skills",
       "tagline": "A real-life RPG where you are the character: a graph of real skills, missions that train them, and an AI examiner that checks you can actually do them.",
       "status": "In closed test",
       "card": {
@@ -67,6 +93,7 @@
       "owner": "WillToForge",
       "repo": "brick-launcher-public",
       "title": "Bollard",
+      "page_title": "Bollard: a calm, sleep-first Android home screen",
       "tagline": "An Android home screen that turns a smartphone into a calm, sleep-first device: seven keys, one digest, and an AI that waits until you ask.",
       "status": "In daily use",
       "card": {
@@ -81,8 +108,10 @@
     },
     {
       "slug": "chronicle",
+      "owner": "WillToForge",
       "repo": "chronicle-public",
       "title": "Chronicle",
+      "page_title": "Chronicle: a medieval world of mortal AI lives",
       "tagline": "A persistent medieval world of mortal AI lives, where knowledge outlives the knower and every death leaves an honest record.",
       "status": "Running end to end",
       "card": {
@@ -97,8 +126,10 @@
     },
     {
       "slug": "history-manga",
+      "owner": "WillToForge",
       "repo": "history-manga-public",
       "title": "History Manga",
+      "page_title": "History Manga: real history as five-minute comics",
       "tagline": "Real history and Irish legend as five-minute scroll-down comics, built from primary sources with a page on what's real in every chapter.",
       "status": "Fifteen chapters out",
       "card": {
@@ -113,8 +144,10 @@
     },
     {
       "slug": "plate",
+      "owner": "WillToForge",
       "repo": "plate-public",
       "title": "Plate",
+      "page_title": "Plate: a food log that finds problem ingredients",
       "tagline": "A household food log that finds which ingredients keep turning up when something disagrees with you, and admits when it doesn't know.",
       "status": "Working, self-hosted",
       "card": {

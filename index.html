@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WillToForge: small, private apps made in Ireland</title>
-<meta name="description" content="WillToForge makes small, useful apps with no accounts, no ads and no tracking. Eisenhower Matrix, a to-do list for Android and iPhone, and Burnpage, a private writing app on iPhone, coming soon to Android.">
+<meta name="description" content="WillToForge makes small, useful apps with no accounts, no ads and no tracking. Eisenhower Matrix, a to-do list, and Burnpage, a private writing app.">
 <link rel="canonical" href="https://willtoforge.com/">
 <link rel="icon" href="/img/icon-32.png" sizes="32x32">
 <link rel="icon" href="/img/icon-192.png" sizes="192x192">
@@ -22,7 +22,7 @@
 @font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Sora";src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"Noto Sans Ogham";src:url(/fonts/noto-sans-ogham.woff2) format("woff2");unicode-range:U+1680-169C;font-display:block}
-:root{--stone:#24282b;--stone-deep:#1b1e20;--card:#2b2f33;--line:#3a3f44;--sand:#e9d8b4;--cream:#f3ead7;--mute:#b9ad97;--dim:#8d8577}
+:root{--stone:#24282b;--stone-deep:#1b1e20;--card:#2b2f33;--line:#3a3f44;--sand:#e9d8b4;--cream:#f3ead7;--mute:#b9ad97;--dim:#aba291}
 *{box-sizing:border-box}
 html{background:var(--stone-deep)}
 body{margin:0;color:var(--cream);background:radial-gradient(ellipse 120% 70% at 50% 0%,#33383d 0%,var(--stone) 45%,var(--stone-deep) 100%) no-repeat;min-height:100vh;font:17px/1.65 Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -41,7 +41,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .app{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--cream);transition:border-color .15s}
 .app:hover{border-color:var(--sand)}
 .app img{width:72px;height:72px;border-radius:17px;flex:none}
-.app b{display:block;font:400 26px/1.15 "Instrument Serif",Georgia,serif}
+.app b{display:block;text-wrap:balance;font:400 26px/1.15 "Instrument Serif",Georgia,serif}
 .app span{display:block;color:var(--mute);margin:6px 0 10px;font-size:16px}
 .app em{font-style:normal;font-weight:600;color:var(--sand);font-size:15px}
 ul{padding-left:20px;margin:0;color:var(--cream)}li{margin:8px 0}li::marker{color:var(--sand)}
@@ -61,8 +61,9 @@ footer .ogham{font-size:18px;display:block;margin-bottom:14px}
 <h1>Small, useful apps, made by one person in Ireland</h1>
 <p class="lead">Each one does a single job well. No accounts, no ads, no tracking. Your data stays on your device.</p>
 </header>
-
+<main>
 <h2>Apps</h2>
+<div class="projects">
 <a class="app" href="/eisenhower-matrix/">
 <img src="/eisenhower-matrix/img/icon-192.png" alt="Eisenhower Matrix app icon" width="72" height="72">
 <div><b>Eisenhower Matrix: To-Do List</b><span>Sort your to-do list by urgent and important. Free on Android and iPhone, with a free printable template.</span><em>See the app, the guide and the blog</em></div>
@@ -73,6 +74,7 @@ footer .ogham{font-size:18px;display:block;margin-bottom:14px}
 <div><b>Burnpage: Write and Burn</b><span>A private writing app: type it, say it or write it by hand, then keep the page or watch your words burn away for good.</span><em>On iPhone now, Android soon · see how it works</em></div>
 </a>
 <!-- apps:end -->
+</div>
 
 <h2>How the apps are made</h2>
 <ul>
@@ -118,8 +120,8 @@ footer .ogham{font-size:18px;display:block;margin-bottom:14px}
 
 <h2>Contact</h2>
 <p>Email <a href="mailto:hello@willtoforge.com">hello@willtoforge.com</a>. <a href="/about/">More about who makes the apps</a>. <a href="/support/">Ways to support the apps</a>.</p>
-
-<footer><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span>WillToForge, Ireland. <a href="/about/">About</a>. <a href="/support/">Support</a>. Google Play is a trademark of Google LLC.</footer>
+</main>
+<footer><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span>WillToForge, Ireland. <a href="/about/">About</a>. <a href="/support/">Support</a>. Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</footer>
 </div>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Earth Kings: A tactical RPG in a hostile world where characters die for good · WillToForge</title>
+<title>Earth Kings: a tactical RPG where death is final · WillToForge</title>
 <meta name="description" content="A tactical RPG in a hostile world where characters die for good, made by two brothers in Godot.">
 <link rel="canonical" href="https://willtoforge.com/earth-kings/">
 <link rel="icon" href="/img/icon-32.png" sizes="32x32">
@@ -14,7 +14,11 @@
 <meta property="og:description" content="A tactical RPG in a hostile world where characters die for good, made by two brothers in Godot.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://willtoforge.com/earth-kings/">
-<meta property="og:image" content="https://willtoforge.com/earth-kings/img/card.png">
+<meta property="og:image" content="https://willtoforge.com/earth-kings/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Earth Kings, with a picture from its page">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/_projects/project.css">
 </head>
@@ -26,9 +30,10 @@
 <p class="status">Playable in your browser</p>
 <p class="play"><a class="btn" href="https://willjkdouglas.itch.io/earth-kings">Play free on itch.io</a></p>
 </header>
+<main>
 <article>
 <p align="center">
-  <img src="img/fight.gif" width="720" alt="A company of three fights a pack of wolves on a wooded rise, seen at an isometric angle, with damage numbers, the fight log and the company's cards">
+  <video class="clip" muted loop playsinline controls preload="none" poster="img/fight.jpg" width="720" height="405" style="width:720px" aria-label="A company of three fights a pack of wolves on a wooded rise, seen at an isometric angle, with damage numbers, the fight log and the company's cards"><source src="img/fight.mp4" type="video/mp4"></video>
 </p>
 
 <p><strong>A tactical RPG in a hostile world where characters die for good.</strong> Sixteen demigods fall into
@@ -39,12 +44,12 @@ you go on as another of the sixteen, in theirs, from level 1.</p>
 <p><strong>Play it free in your browser, or download it for Windows, macOS, Linux:
 <a href="https://willjkdouglas.itch.io/earth-kings">willjkdouglas.itch.io/earth-kings</a></strong></p>
 <p align="center">
-  <img loading="lazy" src="img/iso-stormreach.png" width="49%" alt="Stormreach, the city at the Tower's foot: a stone wall and gate, a red-roofed house, market stalls, a well and the Watch on the road">
-  <img loading="lazy" src="img/village-life.gif" width="49%" alt="A village by a ford: villagers stroll between the houses, the stalls and the well, and one of them speaks">
+  <img loading="lazy" src="img/iso-stormreach.webp" width="1280" height="635" style="width:49%" alt="Stormreach, the city at the Tower's foot: a stone wall and gate, a red-roofed house, market stalls, a well and the Watch on the road">
+  <video class="clip" muted loop playsinline controls preload="none" poster="img/village-life.jpg" width="600" height="333" style="width:49%" aria-label="A village by a ford: villagers stroll between the houses, the stalls and the well, and one of them speaks"><source src="img/village-life.mp4" type="video/mp4"></video>
 </p>
 <p align="center">
-  <img loading="lazy" src="img/iso-petal.png" width="49%" alt="A crater with glowing cracks in its floor, a house on its lip, orchards and a road">
-  <img loading="lazy" src="img/iso-heart.png" width="49%" alt="Open country near the Tower: a road past a standing door, a river and a pond">
+  <img loading="lazy" src="img/iso-petal.webp" width="1280" height="635" style="width:49%" alt="A crater with glowing cracks in its floor, a house on its lip, orchards and a road">
+  <img loading="lazy" src="img/iso-heart.webp" width="1280" height="635" style="width:49%" alt="Open country near the Tower: a road past a standing door, a river and a pond">
 </p>
 
 <h2 id="where-it-is">Where it is</h2>
@@ -69,10 +74,25 @@ touch screen.</p>
 <h2 id="who-makes-it">Who makes it</h2>
 <p>Two founders, Will (<code>dougie</code>) and Ewan (<code>doug-md</code>). It is built in <a href="https://godotengine.org">Godot</a>.</p>
 </article>
+</main>
 <aside class="repo">
-<p>The code is kept private. This page is also on GitHub at <a href="https://github.com/DougieWilDaBeast/earth-kings-public">DougieWilDaBeast/earth-kings-public</a>. All rights reserved.</p>
+<p>The code is kept private. This page is also on GitHub at <a href="https://github.com/douglas-brothers-projects/earth-kings-public">douglas-brothers-projects/earth-kings-public</a>. All rights reserved.</p>
 </aside>
 <footer><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span><a href="/">WillToForge</a> · <a href="mailto:hello@willtoforge.com">hello@willtoforge.com</a></footer>
 </div>
+<script>
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.dataset.stopped) v.play().catch(() => {}); }
+    else if (!v.paused) { v.dataset.auto = 1; v.pause(); }
+  }), { threshold: 0.4 });
+  document.querySelectorAll("video.clip").forEach(v => {
+    v.addEventListener("pause", () => { if (v.dataset.auto) delete v.dataset.auto; else v.dataset.stopped = 1; });
+    v.addEventListener("play", () => { delete v.dataset.stopped; });
+    seen.observe(v);
+  });
+}
+</script>
 </body>
 </html>
