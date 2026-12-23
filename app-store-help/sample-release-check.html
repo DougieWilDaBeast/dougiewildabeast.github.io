@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample delivery: release check</title>
+<link rel="icon" href="/img/icon-32.png" sizes="32x32">
+<style>
+@font-face{font-family:"Sora";src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--link:light-dark(#00804f,#3fd39a);--line:light-dark(#d9d9d9,#1f3d31)}
+body{margin:0 auto;max-width:860px;padding:24px 16px 64px;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.2}
+a{color:var(--link)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;border:1px solid var(--line);padding:12px}
+.listing{white-space:pre-wrap;border:1px solid var(--line);padding:14px}
+</style>
+</head>
+<body>
+<p><a href="./">Back to app store help</a></p>
+<h1>Sample delivery: release check</h1>
+<p><strong>Sample for a made-up app, "Sprout" 1.2.0. Every finding below is invented to show the format.</strong> A real report is the same shape, with real screenshots.</p>
+<h1>Release check: Sprout 1.2.0</h1>
+<p><strong>Device:</strong> Pixel 7, Android 15 · <strong>Build:</strong> closed testing track, version code 12 · <strong>Date:</strong> 2026-12-02 · <strong>Journeys agreed:</strong> 5</p>
+<h2>Summary</h2>
+<p>Ship after fixing blocker 1. Everything else can wait for 1.2.1.</p>
+<h2>Findings (most serious first)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Severity</th>
+<th>Journey</th>
+<th>What happens</th>
+<th>Expected</th>
+<th>Steps to reproduce</th>
+<th>Screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Blocker</td>
+<td>Get a reminder</td>
+<td>No reminder arrives when battery saver is on; it shows about 40 minutes late when the phone is unlocked</td>
+<td>Reminder at the set time</td>
+<td>1. Add a plant due today at 18:00. 2. Turn on battery saver. 3. Lock the phone and wait until 18:05.</td>
+<td><code>01-no-reminder.png</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Major</td>
+<td>Add a plant</td>
+<td>Rotating the phone while typing a name clears the name</td>
+<td>Name kept</td>
+<td>1. Tap +. 2. Type "Fern". 3. Rotate the phone.</td>
+<td><code>02-rotate.png</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Minor</td>
+<td>Today's list</td>
+<td>At the largest font size, "Snooze" is cut to "Sno…"</td>
+<td>Full word or an icon</td>
+<td>1. Settings &gt; Display &gt; Font size: largest. 2. Open Today with a plant due.</td>
+<td><code>03-snooze-cut.png</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Journeys checked</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Journey</th>
+<th>Result</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First launch and onboarding</td>
+<td>pass</td>
+<td>Notification permission asked at the right moment</td>
+</tr>
+<tr>
+<td>Add a plant</td>
+<td>fail</td>
+<td>Finding 2</td>
+</tr>
+<tr>
+<td>Get a reminder</td>
+<td>fail</td>
+<td>Finding 1</td>
+</tr>
+<tr>
+<td>Log a watering and see it on the plant page</td>
+<td>pass</td>
+<td></td>
+</tr>
+<tr>
+<td>Snooze a plant</td>
+<td>pass</td>
+<td>Finding 3 is cosmetic</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Not checked</h2>
+<p>Other phones and Android versions, tablets, iPhone, accessibility beyond font size, security, and paying with real money. This is a check of 5 journeys on one device, not a guarantee the app has no bugs.</p>
+<p>One retest of the blockers is included.</p>
+</body>
+</html>
