@@ -7,7 +7,7 @@ turns that README into /<slug>/index.html in the site's own look, copies the
 pictures to /<slug>/img/, makes the card picture, and rewrites the Projects
 cards on the home page and the sitemap.
 
-    pip install markdown pillow
+    pip install markdown pillow        # and ffmpeg, for the moving pictures
     python3 _projects/build.py               # clones each public repo
     python3 _projects/build.py --src DIR     # uses existing clones in DIR/<repo>
 
@@ -26,7 +26,7 @@ import tempfile
 from pathlib import Path
 
 import markdown
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 OWNER = "DougieWilDaBeast"
 SITE = "https://willtoforge.com"
@@ -37,7 +37,7 @@ HERE = Path(__file__).resolve().parent
 DROP_SECTIONS = {"what is in this repository"}
 
 
-def load_readme(repo_dir: Path) -> tuple[str, str]:
+def load_readme(repo_dir: Path, owner: str = OWNER) -> tuple[str, str]:
     text = (repo_dir / "README.md").read_text(encoding="utf-8")
     m = re.match(r"\s*# (.+)\n", text)
     if not m:
@@ -56,7 +56,7 @@ def load_readme(repo_dir: Path) -> tuple[str, str]:
     body = "".join(out)
     body = body.replace('src="images/', 'src="img/').replace("](images/", "](img/")
     # Links to other files in the showcase repo point at that file on GitHub.
-    blob = f"https://github.com/{OWNER}/{repo_dir.name}/blob/HEAD/"
+    blob = f"https://github.com/{owner}/{repo_dir.name}/blob/HEAD/"
     body = re.sub(r"\]\((?!https?:|#|mailto:|img/)([^)\s]+)\)", lambda m: f"]({blob}{m.group(1)})", body)
     return title, body
 
@@ -75,11 +75,10 @@ def page(p: dict, body_html: str) -> str:
     url = f"{SITE}/{p['slug']}/"
     owner = p.get("owner", OWNER)  # for a repo that lives in an organisation
     repo = f"https://github.com/{owner}/{p['repo']}"
-    short = re.split(r"[:.,]", p["tagline"])[0]
     return TEMPLATE.format(
-        title=t, tagline=tag, tagline_short=html.escape(short), url=url, repo=repo,
+        title=t, tagline=tag, page_title=html.escape(p["page_title"]), url=url, repo=repo,
         repo_short=f"{owner}/{p['repo']}", status=html.escape(p["status"]), body=body_html,
-        play=play_html(p), crumb="Apps" if p.get("section") == "apps" else "Projects",
+        play=play_html(p), schema=schema_html(p, url), clips=CLIPS_JS if "<video class=\"clip\"" in body_html else "", crumb="Apps" if p.get("section") == "apps" else "Projects",
     )
 
 
@@ -88,7 +87,20 @@ def play_html(p: dict) -> str:
     if not link:
         return ""
     return (f'\n<p class="play"><a class="btn" href="{html.escape(link["url"])}">'
-            f'{html.escape(link["label"])}</a></p>')
+            f'{html.escape(link["label"])}</a></p>'
+            + (f'\n<p class="playnote">{html.escape(link["note"])}</p>' if link.get("note") else ""))
+
+
+def schema_html(p: dict, url: str) -> str:
+    """An app's details in the form search engines read (schema.org)."""
+    s = p.get("schema")
+    if not s:
+        return ""
+    data = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": p["title"],
+            "description": p["tagline"], "url": url, "image": f"{url}img/share.jpg", **s,
+            "author": {"@type": "Person", "name": "Will Douglas", "url": f"{SITE}/about/"},
+            "publisher": {"@type": "Organization", "name": "WillToForge", "url": f"{SITE}/"}}
+    return f'\n<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
 def card_html(p: dict) -> str:
@@ -103,6 +115,51 @@ def card_html(p: dict) -> str:
 def make_card(src: Path, box: list, dest: Path) -> None:
     im = Image.open(src).convert("RGB").crop(tuple(box)).resize((144, 144), Image.LANCZOS)
     im.save(dest, optimize=True)
+
+
+def place_picture(tag: str, src: Path, out: Path, first: bool) -> str:
+    """One <img> from the README, made light: a still becomes WebP, a GIF becomes a short silent
+    film (a tenth of the size), and both say their size so the page doesn't jump as they load."""
+    name = re.search(r'src="img/([^"]+)"', tag).group(1)
+    alt = re.search(r'alt="([^"]*)"', tag)
+    alt = alt.group(1) if alt else ""
+    wide = re.search(r'width="([^"]+)"', tag)
+    wide = wide.group(1) if wide else "100%"
+    wide = wide if wide.endswith("%") else f"{wide}px"
+    im = Image.open(src / name)
+    w, h = im.size
+    size = f'width="{w}" height="{h}" style="width:{wide}"'
+    stem = Path(name).stem
+    if getattr(im, "n_frames", 1) > 1:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src / name), "-an", "-c:v", "libx264",
+                        "-crf", "26", "-preset", "slow", "-threads", "1", "-pix_fmt", "yuv420p", "-fflags", "+bitexact",
+                        "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-movflags", "+faststart",
+                        str(out / f"{stem}.mp4")], check=True)
+        im.seek(0)
+        im.convert("RGB").save(out / f"{stem}.jpg", quality=80)
+        return (f'<video class="clip" muted loop playsinline controls preload="none" poster="img/{stem}.jpg" {size} '
+                f'aria-label="{alt}"><source src="img/{stem}.mp4" type="video/mp4"></video>')
+    im.convert("RGBA" if "A" in im.getbands() else "RGB").save(out / f"{stem}.webp", quality=88, method=6)
+    lazy = "" if first else 'loading="lazy" '
+    return f'<img {lazy}src="img/{stem}.webp" {size} alt="{alt}">'
+
+
+def make_share(p: dict, src: Path, dest: Path) -> None:
+    """The 1200x630 picture shown when someone shares the page: its name over its main picture."""
+    s = Image.new("RGB", (1200, 630), "#24282b")
+    d = ImageDraw.Draw(s)
+    font = ImageFont.truetype(str(ROOT / "fonts/instrument-serif-latin.woff2"), 84)
+    d.text((600, 88), p["title"], font=font, fill="#f3ead7", anchor="mm")
+    im = Image.open(src)
+    im.seek(getattr(im, "n_frames", 1) // 2)
+    im = im.convert("RGB")
+    im.thumbnail((1104, 400), Image.LANCZOS)
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 14, fill=255)
+    s.paste(im, ((1200 - im.width) // 2, 160 + (400 - im.height) // 2), mask)
+    small = ImageFont.truetype(str(ROOT / "fonts/sora-latin.woff2"), 22)
+    d.text((600, 596), "willtoforge.com", font=small, fill="#b9ad97", anchor="mm")
+    s.save(dest, quality=86)
 
 
 def snapshot() -> dict:
@@ -129,21 +186,18 @@ def main() -> None:
     before = snapshot()
     for p in cfg["projects"]:
         repo_dir = src / p["repo"]
-        _, body = load_readme(repo_dir)
+        _, body = load_readme(repo_dir, p.get("owner", OWNER))
         out = ROOT / p["slug"]
         if out.exists():
             shutil.rmtree(out)
         (out / "img").mkdir(parents=True)
-        for f in sorted((repo_dir / "images").iterdir()):
-            if f.name in body:  # copy only the pictures the page uses
-                shutil.copy2(f, out / "img" / f.name)
         make_card(repo_dir / "images" / p["card"]["image"], p["card"]["box"], out / "img" / "card.png")
         body_html = render(body)
-        # Load every picture after the first only when it scrolls into view.
-        first = body_html.find("<img ")
-        if first >= 0:
-            head, rest = body_html[: first + 5], body_html[first + 5:]
-            body_html = head + rest.replace("<img ", '<img loading="lazy" ')
+        tags = re.findall(r'<img [^>]*src="img/[^>]*>', body_html)
+        for n, tag in enumerate(tags):
+            body_html = body_html.replace(tag, place_picture(tag, repo_dir / "images", out / "img", n == 0), 1)
+        lead = re.search(r'src="img/([^"]+)"', tags[0]).group(1)
+        make_share(p, repo_dir / "images" / lead, out / "img" / "share.jpg")
         (out / "index.html").write_text(page(p, body_html), encoding="utf-8")
         print(f"built /{p['slug']}/")
 
@@ -183,12 +237,30 @@ def main() -> None:
         tmp.cleanup()
 
 
+# Moving pictures play only while they are on screen, and stay still for anyone who has asked
+# their phone or computer for less motion (the play button still works).
+CLIPS_JS = """
+<script>
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.dataset.stopped) v.play().catch(() => {}); }
+    else if (!v.paused) { v.dataset.auto = 1; v.pause(); }
+  }), { threshold: 0.4 });
+  document.querySelectorAll("video.clip").forEach(v => {
+    v.addEventListener("pause", () => { if (v.dataset.auto) delete v.dataset.auto; else v.dataset.stopped = 1; });
+    v.addEventListener("play", () => { delete v.dataset.stopped; });
+    seen.observe(v);
+  });
+}
+</script>"""
+
 TEMPLATE = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}: {tagline_short} · WillToForge</title>
+<title>{page_title} · WillToForge</title>
 <meta name="description" content="{tagline}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/img/icon-32.png" sizes="32x32">
@@ -199,9 +271,13 @@ TEMPLATE = """<!doctype html>
 <meta property="og:description" content="{tagline}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{url}img/card.png">
+<meta property="og:image" content="{url}img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{title}, with a picture from its page">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/_projects/project.css">
+<link rel="stylesheet" href="/_projects/project.css">{schema}
 </head>
 <body>
 <div class="wrap">
@@ -219,7 +295,7 @@ TEMPLATE = """<!doctype html>
 <p>The code is kept private. This page is also on GitHub at <a href="{repo}">{repo_short}</a>. All rights reserved.</p>
 </aside>
 <footer><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span><a href="/">WillToForge</a> · <a href="mailto:hello@willtoforge.com">hello@willtoforge.com</a></footer>
-</div>
+</div>{clips}
 </body>
 </html>
 """
