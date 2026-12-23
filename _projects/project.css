@@ -2,7 +2,7 @@
 @font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Sora";src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"Noto Sans Ogham";src:url(/fonts/noto-sans-ogham.woff2) format("woff2");unicode-range:U+1680-169C;font-display:block}
-:root{--stone:#24282b;--stone-deep:#1b1e20;--card:#2b2f33;--line:#3a3f44;--sand:#e9d8b4;--cream:#f3ead7;--mute:#b9ad97;--dim:#8d8577}
+:root{--stone:#24282b;--stone-deep:#1b1e20;--card:#2b2f33;--line:#3a3f44;--sand:#e9d8b4;--cream:#f3ead7;--mute:#b9ad97;--dim:#aba291}
 *{box-sizing:border-box}
 html{background:var(--stone-deep)}
 body{margin:0;color:var(--cream);background:radial-gradient(ellipse 120% 70% at 50% 0%,#33383d 0%,var(--stone) 45%,var(--stone-deep) 100%) no-repeat;min-height:100vh;font:17px/1.65 Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}

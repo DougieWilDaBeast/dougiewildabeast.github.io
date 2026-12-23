@@ -1,4 +1,9 @@
 {
+  "home_lastmod": "2026-12-23",
+  "pages": [
+    { "path": "/about/", "lastmod": "2026-12-23" },
+    { "path": "/support/", "lastmod": "2026-12-23" }
+  ],
   "projects": [
     {
       "slug": "burnpage",
