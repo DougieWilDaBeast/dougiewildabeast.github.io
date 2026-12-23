@@ -10,8 +10,8 @@ body{margin:0;color:var(--cream);background:radial-gradient(ellipse 120% 70% at 
 a{color:var(--sand);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
 .ogham{font-family:"Noto Sans Ogham";color:var(--sand);white-space:nowrap;line-height:1}
-nav{display:flex;align-items:center;gap:12px;padding:22px 0;border-bottom:1px solid var(--line);font-size:15px}
-nav .home{font:400 22px/1 "Instrument Serif",Georgia,serif;text-decoration:none;color:var(--cream);display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+nav .home{padding:6px 0;font:400 22px/1 "Instrument Serif",Georgia,serif;text-decoration:none;color:var(--cream);display:flex;align-items:center;gap:10px}
 nav .home .ogham{font-size:16px}
 nav .crumb{color:var(--dim)}nav .crumb::before{content:"/";margin-right:12px}
 header{padding:44px 0 8px}
@@ -19,12 +19,13 @@ h1{font:400 clamp(44px,10vw,68px)/1.05 "Instrument Serif",Georgia,serif;margin:0
 p.lead{font-size:19px;color:var(--mute);margin:0;max-width:640px;text-wrap:balance}
 p.status{display:inline-block;margin:18px 0 0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--sand);font-size:14px;font-weight:600}
 p.play{margin:20px 0 0}
+p.playnote{margin:10px 0 0;color:var(--mute);font-size:15px}
 .btn{display:inline-block;background:var(--sand);color:var(--stone-deep);font-weight:700;text-decoration:none;padding:12px 22px;border-radius:12px}
 .btn:hover{background:var(--cream)}
 article{margin-top:28px}
 article p[align]{text-align:center}
-article img{max-width:100%;height:auto;border-radius:12px}
-article p[align] img{margin:4px 0}
+article img,video.clip{max-width:100%;height:auto;border-radius:12px;vertical-align:middle}
+article p[align] img,article p[align] video{margin:4px 0}
 article h2{font:400 clamp(28px,6vw,36px)/1.2 "Instrument Serif",Georgia,serif;margin:52px 0 12px;color:var(--cream)}
 article h3{font-size:18px;margin:28px 0 6px}
 article ul,article ol{padding-left:22px}article li{margin:8px 0}article li::marker{color:var(--sand)}
