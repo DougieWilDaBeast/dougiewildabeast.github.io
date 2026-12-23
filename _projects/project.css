@@ -39,3 +39,14 @@ aside.repo{margin:56px 0 0;padding:18px 20px;background:var(--card);border:1px s
 aside.repo p{margin:0}
 footer{margin:48px 0 40px;color:var(--dim);font-size:14px;text-align:center}
 footer .ogham{font-size:18px;display:block;margin-bottom:14px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -20px 0;padding:0 20px 10px;scrollbar-color:var(--line) transparent}
+.shots:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.shots figure{flex:0 0 min(62vw,240px);margin:0;scroll-snap-align:center}
+.shots img{display:block;width:100%;height:auto;border-radius:18px}
+.shots figcaption{margin-top:8px;color:var(--mute);font-size:15px;line-height:1.4;text-align:center}
+details{border-top:1px solid var(--line);padding:14px 0}article h2+*~details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:400 24px/1.3 "Instrument Serif",Georgia,serif;color:var(--cream)}
+summary:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
+/* On a phone the burning page comes first: it is what the app is for. */
+@media (max-width:879px){.shots figure:nth-child(4){order:-1}}
+@media (min-width:880px){.shots{margin:36px 0 0;padding:0 0 4px;overflow:visible;gap:12px}.shots figure{flex:1 1 0}}

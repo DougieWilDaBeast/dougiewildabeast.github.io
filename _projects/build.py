@@ -70,7 +70,7 @@ def render(md_text: str) -> str:
     )
 
 
-def page(p: dict, body_html: str) -> str:
+def page(p: dict, body_html: str, shots: str = "") -> str:
     t, tag = html.escape(p["title"]), html.escape(p["tagline"])
     url = f"{SITE}/{p['slug']}/"
     owner = p.get("owner", OWNER)  # for a repo that lives in an organisation
@@ -78,7 +78,7 @@ def page(p: dict, body_html: str) -> str:
     return TEMPLATE.format(
         title=t, tagline=tag, page_title=html.escape(p["page_title"]), url=url, repo=repo,
         repo_short=f"{owner}/{p['repo']}", status=html.escape(p["status"]), body=body_html,
-        play=play_html(p), schema=schema_html(p, url), clips=CLIPS_JS if "<video class=\"clip\"" in body_html else "", crumb="Apps" if p.get("section") == "apps" else "Projects",
+        play=play_html(p), shots=shots, tag_line=f'\n<p class="lead">{tag}</p>' if shots else "", again=play_html(p) if shots else "", banner=banner_html(p), schema=schema_html(p, url), clips=CLIPS_JS if "<video class=\"clip\"" in body_html else "", crumb="Apps" if p.get("section") == "apps" else "Projects",
     )
 
 
@@ -89,6 +89,12 @@ def play_html(p: dict) -> str:
     return (f'\n<p class="play"><a class="btn" href="{html.escape(link["url"])}">'
             f'{html.escape(link["label"])}</a></p>'
             + (f'\n<p class="playnote">{html.escape(link["note"])}</p>' if link.get("note") else ""))
+
+
+def banner_html(p: dict) -> str:
+    """Safari on an iPhone shows its own small App Store bar for this."""
+    m = re.search(r"apps\.apple\.com/app/id(\d+)", p.get("link", {}).get("url", ""))
+    return f'\n<meta name="apple-itunes-app" content="app-id={m.group(1)}">' if m else ""
 
 
 def schema_html(p: dict, url: str) -> str:
@@ -144,6 +150,29 @@ def place_picture(tag: str, src: Path, out: Path, first: bool) -> str:
     return f'<img {lazy}src="img/{stem}.webp" {size} alt="{alt}">'
 
 
+def shots_html(p: dict, src: Path, out: Path) -> str:
+    """The phone screens cut out of the wide picture, in a row that swipes on a phone."""
+    s = p["shots"]
+    im = Image.open(src / s["image"]).convert("RGB")
+    figs = []
+    for n, (box, caption) in enumerate(zip(s["boxes"], s["captions"]), 1):
+        shot = im.crop(tuple(box))
+        shot.save(out / f"screen-{n}.webp", quality=90, method=6)
+        figs.append(f'<figure><img src="img/screen-{n}.webp" width="{shot.width}" height="{shot.height}" '
+                    f'alt="{html.escape(s["alts"][n - 1])}"><figcaption>{html.escape(caption)}</figcaption></figure>')
+    return '\n<div class="shots" tabindex="0" role="group" aria-label="Screens from the app">\n' + "\n".join(figs) + "\n</div>"
+
+
+def fold(body: str, sections: list) -> str:
+    """Tuck the named sections (how it was built, for the curious) behind a tap."""
+    for name in sections:
+        body, n = re.subn(rf"<h2 id=\"[^\"]*\">{re.escape(name)}</h2>(.*?)(?=<h2|\Z)",
+                          lambda m: f"<details><summary>{html.escape(name)}</summary>{m.group(1)}</details>\n", body, flags=re.S)
+        if n != 1:
+            sys.exit(f"section to fold not found: {name}")
+    return body
+
+
 def make_share(p: dict, src: Path, dest: Path) -> None:
     """The 1200x630 picture shown when someone shares the page: its name over its main picture."""
     s = Image.new("RGB", (1200, 630), "#24282b")
@@ -197,8 +226,14 @@ def main() -> None:
         for n, tag in enumerate(tags):
             body_html = body_html.replace(tag, place_picture(tag, repo_dir / "images", out / "img", n == 0), 1)
         lead = re.search(r'src="img/([^"]+)"', tags[0]).group(1)
+        shots = ""
+        if p.get("shots"):  # the screens replace the wide picture, too small to read on a phone
+            body_html = re.sub(r'<p align="center">\s*<img [^>]*>\s*</p>', "", body_html, count=1)
+            shots = shots_html(p, repo_dir / "images", out / "img")
+            (out / "img" / f"{Path(lead).stem}.webp").unlink()
+        body_html = fold(body_html, p.get("fold", []))
         make_share(p, repo_dir / "images" / lead, out / "img" / "share.jpg")
-        (out / "index.html").write_text(page(p, body_html), encoding="utf-8")
+        (out / "index.html").write_text(page(p, body_html, shots), encoding="utf-8")
         print(f"built /{p['slug']}/")
 
     # Home page cards, between the markers. An entry with "section": "apps" is an app to
@@ -266,7 +301,7 @@ TEMPLATE = """<!doctype html>
 <link rel="icon" href="/img/icon-32.png" sizes="32x32">
 <link rel="icon" href="/img/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
-<meta name="theme-color" content="#1b1e20">
+<meta name="theme-color" content="#1b1e20">{banner}
 <meta property="og:title" content="{title} · WillToForge">
 <meta property="og:description" content="{tagline}">
 <meta property="og:type" content="article">
@@ -283,13 +318,13 @@ TEMPLATE = """<!doctype html>
 <div class="wrap">
 <nav><a href="/" class="home"><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span>WillToForge</a><span class="crumb">{crumb}</span></nav>
 <header>
-<h1>{title}</h1>
+<h1>{title}</h1>{tag_line}
 <p class="status">{status}</p>{play}
 </header>
-<main>
+<main>{shots}
 <article>
 {body}
-</article>
+</article>{again}
 </main>
 <aside class="repo">
 <p>The code is kept private. This page is also on GitHub at <a href="{repo}">{repo_short}</a>. All rights reserved.</p>
