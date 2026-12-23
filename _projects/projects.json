@@ -33,6 +33,11 @@
         "label": "Download on the App Store",
         "note": "In EU countries it isn't in the App Store yet. It follows once Apple finishes its checks."
       },
+      "video": {
+        "src": "/media/burnpage/trailer.mp4",
+        "poster": "/media/burnpage/trailer.jpg",
+        "label": "Burnpage trailer, 31 seconds, with fire sounds and no speech"
+      },
       "schema": {
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "iOS",
