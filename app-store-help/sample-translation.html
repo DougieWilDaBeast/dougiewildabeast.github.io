@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample delivery: store listing translation</title>
+<link rel="icon" href="/img/icon-32.png" sizes="32x32">
+<style>
+@font-face{font-family:"Sora";src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--link:light-dark(#00804f,#3fd39a);--line:light-dark(#d9d9d9,#1f3d31)}
+body{margin:0 auto;max-width:860px;padding:24px 16px 64px;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.2}
+a{color:var(--link)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;border:1px solid var(--line);padding:12px}
+.listing{white-space:pre-wrap;border:1px solid var(--line);padding:14px}
+</style>
+</head>
+<body>
+<p><a href="./">Back to app store help</a></p>
+<h1>Sample delivery: store listing translation</h1>
+<p><strong>This is a sample for a made-up app, "Sprout".</strong> It shows exactly what a client gets: the <code>metadata/</code> folder ready for Play Console or <code>fastlane supply</code>, the search words chosen per language, and the length check. A real job is 30+ languages; this sample has 4 plus the English source.</p>
+<h2>What's in the folder</h2>
+<p><code>metadata/android/&lt;locale&gt;/title.txt</code>, <code>short_description.txt</code>, <code>full_description.txt</code>. The client owns these files and can upload them by hand or with <code>fastlane supply --skip_upload_apk --skip_upload_aab</code>.</p>
+<h2>Search words chosen</h2>
+<p>Chosen from how people phrase it in each language, then checked by typing them into Play's search box for that country. (In this sample they are judgement only; no search was run for a made-up app.)</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Source words</th>
+<th>Chosen</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English (source)</td>
+<td>plant watering reminder, plant care</td>
+<td>kept</td>
+<td>Client's own</td>
+</tr>
+<tr>
+<td>German</td>
+<td>plant watering reminder</td>
+<td><strong>Pflanzen gießen</strong> (title), <strong>Gießerinnerung</strong> (first line)</td>
+<td>What a German types into Play is the verb phrase "Pflanzen gießen", not a literal "Pflanzenbewässerungserinnerung".</td>
+</tr>
+<tr>
+<td>Spanish (Spain)</td>
+<td>plant watering reminder</td>
+<td><strong>recordatorio de riego</strong> (title), <strong>regar plantas</strong> (first line)</td>
+<td>"Riego" is the noun people use for watering schedules; "regar plantas" is the everyday phrase.</td>
+</tr>
+<tr>
+<td>Portuguese (Brazil)</td>
+<td>plant watering reminder</td>
+<td><strong>lembrete de regar</strong> (title), <strong>regar plantas</strong> (first line)</td>
+<td>Brazilian users search with the verb "regar"; "rega" reads European Portuguese.</td>
+</tr>
+<tr>
+<td>Japanese</td>
+<td>plant watering reminder</td>
+<td><strong>水やり</strong> + <strong>リマインダー</strong> (title and first line)</td>
+<td>水やり (watering plants) is the word used in Japanese gardening apps; リマインダー is the standard loanword. <strong>Needs a native read before it goes live.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>"Sprout" stays untranslated in every language (client's do-not-translate list).</p>
+<h2>Length check</h2>
+<pre><code>$ python3 check_listing.py metadata
+5 locale folders checked, 0 problems
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Locale</th>
+<th>Title (max 30)</th>
+<th>Short (max 80)</th>
+<th>Full (max 4,000)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>en-US</td>
+<td>28</td>
+<td>73</td>
+<td>507</td>
+</tr>
+<tr>
+<td>de-DE</td>
+<td>23</td>
+<td>80</td>
+<td>586</td>
+</tr>
+<tr>
+<td>es-ES</td>
+<td>29</td>
+<td>80</td>
+<td>537</td>
+</tr>
+<tr>
+<td>pt-BR</td>
+<td>25</td>
+<td>79</td>
+<td>546</td>
+</tr>
+<tr>
+<td>ja-JP</td>
+<td>19</td>
+<td>35</td>
+<td>256</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Read by a person</h2>
+<p>This sample was translated with AI and no native speaker has read it. On a real job the client's biggest language gets a native read (theirs, or the add-on), and Japanese, Chinese and Korean always do.</p>
+<h2>After 30 days</h2>
+<p>I ask for installs by country, before and after. That shows both of us whether it helped.</p><h2>The listing in each language</h2>
+<h3>en-US</h3><div class="listing" lang="en-US"><strong>Sprout: Plant Water Reminder</strong>
+Never forget to water a plant again. Simple reminders, one tap to log it.
+
+Sprout is a plant watering reminder that tells you which plants need water today, and nothing else.
+
+Add a plant, pick how often it needs water, and Sprout reminds you on the right day. Tap once when you&#x27;ve watered it.
+
+• A reminder for every plant, each on its own schedule
+• Today&#x27;s list: only the plants that need water now
+• Snooze a plant for a day when the soil is still wet
+• Works offline. No account, no ads.
+
+Sprout is made by one person. If a plant you own isn&#x27;t covered, write in and it will be.</div>
+<h3>de-DE</h3><div class="listing" lang="de-DE"><strong>Sprout: Pflanzen gießen</strong>
+Gießerinnerung für alle deine Pflanzen. Einfach erinnern, einmal tippen, fertig.
+
+Sprout ist deine Gießerinnerung: Die App zeigt dir, welche Pflanzen heute Wasser brauchen, und sonst nichts.
+
+Pflanze hinzufügen, Gießrhythmus wählen, und Sprout erinnert dich am richtigen Tag. Nach dem Gießen einmal tippen.
+
+• Eine Erinnerung für jede Pflanze, jede mit eigenem Gießplan
+• Heute-Liste: nur die Pflanzen, die jetzt Wasser brauchen
+• Eine Pflanze um einen Tag verschieben, wenn die Erde noch feucht ist
+• Funktioniert offline. Kein Konto, keine Werbung.
+
+Sprout wird von einer einzelnen Person entwickelt. Fehlt eine deiner Pflanzen, schreib einfach, dann kommt sie dazu.</div>
+<h3>es-ES</h3><div class="listing" lang="es-ES"><strong>Sprout: Recordatorio de riego</strong>
+No vuelvas a olvidar regar tus plantas. Recordatorios simples, un toque y listo.
+
+Sprout es un recordatorio para regar plantas que te dice qué plantas necesitan agua hoy, y nada más.
+
+Añade una planta, elige cada cuánto se riega y Sprout te avisa el día que toca. Un toque cuando la hayas regado.
+
+• Un recordatorio para cada planta, cada una con su calendario de riego
+• Lista de hoy: solo las plantas que necesitan agua ahora
+• Pospón una planta un día si la tierra sigue húmeda
+• Funciona sin conexión. Sin cuenta, sin anuncios.
+
+Sprout lo hace una sola persona. Si falta alguna de tus plantas, escribe y la añadiré.</div>
+<h3>ja-JP</h3><div class="listing" lang="ja-JP"><strong>Sprout：植物の水やりリマインダー</strong>
+水やりをもう忘れない。植物ごとに水やり日をお知らせ、ワンタップで記録。
+
+Sprout は植物の水やりリマインダーアプリです。今日水やりが必要な植物だけを教えてくれます。
+
+植物を追加して水やりの間隔を選ぶだけで、その日に Sprout がお知らせします。水をあげたらワンタップで記録。
+
+• 植物ごとに水やりスケジュールを設定してリマインド
+• 今日のリスト：いま水が必要な植物だけを表示
+• 土がまだ湿っているときは1日スヌーズ
+• オフラインで使えます。アカウント不要、広告なし。
+
+Sprout は個人で開発しています。お持ちの植物が対応していなければ、お気軽にご連絡ください。</div>
+<h3>pt-BR</h3><div class="listing" lang="pt-BR"><strong>Sprout: Lembrete de Regar</strong>
+Nunca mais esqueça de regar suas plantas. Lembretes simples, um toque e pronto.
+
+Sprout é um lembrete de regar plantas que mostra quais plantas precisam de água hoje, e mais nada.
+
+Adicione uma planta, escolha a frequência de rega e o Sprout avisa no dia certo. Um toque quando você regar.
+
+• Um lembrete para cada planta, cada uma com sua própria rotina de rega
+• Lista de hoje: só as plantas que precisam de água agora
+• Adie uma planta por um dia se a terra ainda estiver úmida
+• Funciona offline. Sem conta, sem anúncios.
+
+O Sprout é feito por uma pessoa só. Se alguma planta sua não estiver coberta, escreva e eu adiciono.</div>
+</body>
+</html>

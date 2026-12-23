@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample delivery: one-bug fix</title>
+<link rel="icon" href="/img/icon-32.png" sizes="32x32">
+<style>
+@font-face{font-family:"Sora";src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--link:light-dark(#00804f,#3fd39a);--line:light-dark(#d9d9d9,#1f3d31)}
+body{margin:0 auto;max-width:860px;padding:24px 16px 64px;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.2}
+a{color:var(--link)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;border:1px solid var(--line);padding:12px}
+.listing{white-space:pre-wrap;border:1px solid var(--line);padding:14px}
+</style>
+</head>
+<body>
+<p><a href="./">Back to app store help</a></p>
+<h1>Sample delivery: one-bug fix</h1>
+<p><strong>Sample for a made-up app, "Sprout". The bug, cause and fix are invented to show the format.</strong></p>
+<h2>Intake (agreed before payment)</h2>
+<ol>
+<li>Repo access: invite to the private repo, read and write on one branch only.</li>
+<li>Steps that make it happen every time: add a plant named "Fern", rotate the phone while the keyboard is open, the name field is empty.</li>
+<li>Should happen instead: the name stays.</li>
+<li>Stack: React Native 0.76, Expo SDK 52, Android only.</li>
+<li>Deadline: before Friday's release.</li>
+</ol>
+<p><strong>Scope:</strong> this one bug, one patch, one explanation, one regression test. Other bugs found on the way are listed, not fixed. If it turns out to be a design problem rather than a bug, I say so and refund.</p>
+<h2>Handover</h2>
+<ul>
+<li><strong>Cause:</strong> the plant name lived in the screen's local state, and the add-plant screen is rebuilt when Android rotates, so the typed name was dropped. The form's draft was never saved anywhere that survives a rebuild.</li>
+<li><strong>Fix:</strong> the draft name and schedule now live in the form store that already holds the rest of the form, and are cleared only on Save or Cancel. Pull request: <code>fix/keep-draft-on-rotate</code> (12 lines changed).</li>
+<li><strong>Test:</strong> <code>add-plant keeps the draft name after a remount</code>. Fails on <code>main</code>, passes on the branch.</li>
+<li><strong>Other things I noticed (not fixed):</strong> the Snooze button is cut off at the largest font size; the plant list re-sorts while you're scrolling it when a reminder fires.</li>
+</ul>
+</body>
+</html>
