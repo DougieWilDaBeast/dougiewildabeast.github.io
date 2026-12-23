@@ -105,6 +105,12 @@ def make_card(src: Path, box: list, dest: Path) -> None:
     im.save(dest, optimize=True)
 
 
+def snapshot() -> dict:
+    """The built files as they were before this run, to tell which pages changed."""
+    files = [ROOT / "index.html", ROOT / "sitemap.xml", *ROOT.glob("*/index.html")]
+    return {str(f.relative_to(ROOT)): f.read_text(encoding="utf-8") for f in files if f.exists()}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", type=Path, help="folder holding clones of the public repos")
@@ -120,6 +126,7 @@ def main() -> None:
                             f"https://github.com/{p.get('owner', OWNER)}/{p['repo']}.git", str(src / p["repo"])],
                            check=True)
     today = datetime.date.today().isoformat()
+    before = snapshot()
     for p in cfg["projects"]:
         repo_dir = src / p["repo"]
         _, body = load_readme(repo_dir)
@@ -142,20 +149,32 @@ def main() -> None:
 
     # Home page cards, between the markers. An entry with "section": "apps" is an app to
     # download (it keeps the no accounts, no tracking promise) and goes under Apps instead.
-    index = ROOT / "index.html"
-    text = index.read_text(encoding="utf-8")
-    for section in ("projects", "apps"):
-        cards = "\n".join(card_html(p) for p in cfg["projects"] if p.get("section", "projects") == section)
-        text, n = re.subn(rf"<!-- {section}:start -->.*?<!-- {section}:end -->",
-                          lambda m: f"<!-- {section}:start -->\n{cards}\n<!-- {section}:end -->",
-                          text, flags=re.S)
-        if n != 1:
-            sys.exit(f"index.html: {section} markers not found")
-    index.write_text(text, encoding="utf-8")
+    # The "page not found" page shows the same Apps cards.
+    for name, sections in (("index.html", ("projects", "apps")), ("404.html", ("apps",))):
+        target = ROOT / name
+        text = target.read_text(encoding="utf-8")
+        for section in sections:
+            cards = "\n".join(card_html(p) for p in cfg["projects"] if p.get("section", "projects") == section)
+            text, n = re.subn(rf"<!-- {section}:start -->.*?<!-- {section}:end -->",
+                              lambda m: f"<!-- {section}:start -->\n{cards}\n<!-- {section}:end -->",
+                              text, flags=re.S)
+            if n != 1:
+                sys.exit(f"{name}: {section} markers not found")
+        target.write_text(text, encoding="utf-8")
 
-    # Sitemap: the home page plus each project page.
-    urls = [f"{SITE}/"] + [f"{SITE}/{p['slug']}/" for p in cfg["projects"]]
-    rows = "\n".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
+    # Sitemap: the home page, each project page, and the pages written by hand. A page keeps
+    # its old date unless this run changed it (or, for a page written by hand, unless its
+    # "lastmod" in projects.json moves on).
+    old = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", before.get("sitemap.xml", "")))
+    dates = {}
+    for path in ["/"] + [f"/{p['slug']}/" for p in cfg["projects"]]:
+        name = f"{path}index.html".lstrip("/")
+        same = before.get(name) == (ROOT / name).read_text(encoding="utf-8")
+        dates[path] = old.get(SITE + path, today) if same else today
+    for h in cfg.get("pages", []):
+        dates[h["path"]] = h["lastmod"]
+    dates["/"] = max(dates["/"], cfg.get("home_lastmod", ""))
+    rows = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in dates.items())
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -191,9 +210,11 @@ TEMPLATE = """<!doctype html>
 <h1>{title}</h1>
 <p class="status">{status}</p>{play}
 </header>
+<main>
 <article>
 {body}
 </article>
+</main>
 <aside class="repo">
 <p>The code is kept private. This page is also on GitHub at <a href="{repo}">{repo_short}</a>. All rights reserved.</p>
 </aside>
