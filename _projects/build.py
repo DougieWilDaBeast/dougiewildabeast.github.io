@@ -104,6 +104,14 @@ def schema_html(p: dict, url: str) -> str:
 
 
 def card_html(p: dict) -> str:
+    if p.get("section") == "apps" and p.get("link"):  # an app: its store button is on the card
+        return (
+            f'<div class="app">\n'
+            f'<img src="/{p["slug"]}/img/card.png" alt="" width="72" height="72">\n'
+            f'<div><b><a class="more" href="/{p["slug"]}/">{html.escape(p["title"])}</a></b><span>{html.escape(p["tagline"])}</span>'
+            f'<p class="stores"><a class="store" href="{html.escape(p["link"]["url"])}">App Store</a>'
+            f'<i>{html.escape(p["card_note"])}</i></p></div>\n</div>'
+        )
     return (
         f'<a class="app" href="/{p["slug"]}/">\n'
         f'<img src="/{p["slug"]}/img/card.png" alt="" width="72" height="72">\n'
