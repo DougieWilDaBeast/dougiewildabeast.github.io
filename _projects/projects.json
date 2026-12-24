@@ -48,7 +48,60 @@
           "price": "0",
           "priceCurrency": "EUR"
         }
-      }
+      },
+      "shots": {
+        "image": "five-screens.png",
+        "boxes": [
+          [
+            22,
+            42,
+            426,
+            806
+          ],
+          [
+            446,
+            42,
+            850,
+            806
+          ],
+          [
+            870,
+            42,
+            1274,
+            806
+          ],
+          [
+            1294,
+            42,
+            1698,
+            806
+          ],
+          [
+            1718,
+            42,
+            2122,
+            806
+          ]
+        ],
+        "captions": [
+          "Write what's on your mind",
+          "Pick what it's written on",
+          "Hold a finger to light it",
+          "Watch your words burn",
+          "Gone for good"
+        ],
+        "alts": [
+          "A note typed on a sheet of paper, with Keep and Burn buttons",
+          "The material picker: paper, parchment, notebook, leaf and wood",
+          "The page ready to light, browning under a small flame",
+          "Flames racing up through the words around a charred hole",
+          "A few falling flakes of ash and a Done button"
+        ]
+      },
+      "fold": [
+        "How it is built",
+        "How it was made"
+      ]
     },
     {
       "slug": "earth-kings",
