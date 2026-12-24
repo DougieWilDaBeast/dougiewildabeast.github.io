@@ -50,3 +50,4 @@ summary:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-ra
 /* On a phone the burning page comes first: it is what the app is for. */
 @media (max-width:879px){.shots figure:nth-child(4){order:-1}}
 @media (min-width:880px){.shots{margin:36px 0 0;padding:0 0 4px;overflow:visible;gap:12px}.shots figure{flex:1 1 0}}
+video.film{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:32px 0 0;border-radius:12px;background:#000}

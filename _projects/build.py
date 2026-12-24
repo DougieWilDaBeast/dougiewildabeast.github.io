@@ -78,7 +78,7 @@ def page(p: dict, body_html: str, shots: str = "") -> str:
     return TEMPLATE.format(
         title=t, tagline=tag, page_title=html.escape(p["page_title"]), url=url, repo=repo,
         repo_short=f"{owner}/{p['repo']}", status=html.escape(p["status"]), body=body_html,
-        play=play_html(p), shots=shots, tag_line=f'\n<p class="lead">{tag}</p>' if shots else "", again=play_html(p) if shots else "", banner=banner_html(p), schema=schema_html(p, url), clips=CLIPS_JS if "<video class=\"clip\"" in body_html else "", crumb="Apps" if p.get("section") == "apps" else "Projects",
+        play=play_html(p), film=video_html(p), shots=shots, tag_line=f'\n<p class="lead">{tag}</p>' if shots else "", again=play_html(p) if shots else "", banner=banner_html(p), schema=schema_html(p, url), clips=CLIPS_JS if "<video class=\"clip\"" in body_html else "", crumb="Apps" if p.get("section") == "apps" else "Projects",
     )
 
 
@@ -109,7 +109,25 @@ def schema_html(p: dict, url: str) -> str:
     return f'\n<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
+def video_html(p: dict) -> str:
+    """The project's film, served from /media/ (kept outside /<slug>/, which is rebuilt)."""
+    v = p.get("video")
+    if not v:
+        return ""
+    return (f'\n<video class="film" controls playsinline preload="none" poster="{html.escape(v["poster"])}" '
+            f'width="1280" height="720" aria-label="{html.escape(v["label"])}">'
+            f'<source src="{html.escape(v["src"])}" type="video/mp4"></video>')
+
+
 def card_html(p: dict) -> str:
+    if p.get("section") == "apps" and p.get("link"):  # an app: its store button is on the card
+        return (
+            f'<div class="app">\n'
+            f'<img src="/{p["slug"]}/img/card.png" alt="" width="72" height="72">\n'
+            f'<div><b><a class="opens" href="/{p["slug"]}/">{html.escape(p["title"])}</a></b><span>{html.escape(p["tagline"])}</span>'
+            f'<p class="stores"><a class="store" href="{html.escape(p["link"]["url"])}">App Store</a>'
+            f'<i>{html.escape(p["card_note"])}</i></p></div>\n</div>'
+        )
     return (
         f'<a class="app" href="/{p["slug"]}/">\n'
         f'<img src="/{p["slug"]}/img/card.png" alt="" width="72" height="72">\n'
@@ -321,7 +339,7 @@ TEMPLATE = """<!doctype html>
 <h1>{title}</h1>{tag_line}
 <p class="status">{status}</p>{play}
 </header>
-<main>{shots}
+<main>{shots}{film}
 <article>
 {body}
 </article>{again}

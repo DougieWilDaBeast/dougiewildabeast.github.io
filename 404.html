@@ -45,6 +45,19 @@ footer .ogham{font-size:18px;display:block;margin-bottom:14px}
 h3{font:400 24px/1.25 "Instrument Serif",Georgia,serif;margin:28px 0 6px;color:var(--cream)}
 p{margin:0 0 14px}
 .back{display:inline-block;margin:32px 0 0;font-size:15px}
+.app .opens{color:var(--cream);text-decoration:none}
+.app .opens::after{content:"";position:absolute;inset:0;border-radius:16px}
+div.app{position:relative}
+.stores{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 0}
+.store{position:relative;background:var(--sand);color:var(--stone-deep);font-weight:600;font-size:15px;line-height:1.3;padding:11px 18px;border-radius:12px;text-decoration:none}
+.store:hover{background:var(--cream)}
+.stores i{font-style:normal;color:var(--mute);font-size:15px}
+@media (max-width:600px){
+header{padding-top:28px}.mark{font-size:28px;margin-bottom:10px}.fullname{margin-top:14px}h1{margin-top:22px}p.lead{font-size:17px}
+h2{margin-top:36px}
+div.app{flex-wrap:wrap;gap:12px 16px}div.app>img{width:56px;height:56px;border-radius:13px}div.app>div{display:contents}
+div.app b{flex:1 1 0;min-width:0;align-self:center}div.app span,div.app .stores{flex:1 0 100%;margin:0}
+}
 </style>
 </head>
 <body>
@@ -56,15 +69,15 @@ p{margin:0 0 14px}
 
 <h2>Apps</h2>
 <div class="projects">
-<a class="app" href="/eisenhower-matrix/">
-<img src="/eisenhower-matrix/img/icon-192.png" alt="Eisenhower Matrix app icon" width="72" height="72">
-<div><b>Eisenhower Matrix: To-Do List</b><span>Sort your to-do list by urgent and important. Free on Android and iPhone, with a free printable template.</span><em>See the app, the guide and the blog</em></div>
-</a>
+<div class="app">
+<img src="/eisenhower-matrix/img/icon-192.png" alt="" width="72" height="72">
+<div><b><a class="opens" href="/eisenhower-matrix/">Eisenhower Matrix: To-Do List</a></b><span>Sort your to-do list by urgent and important. Free on Android and iPhone, with a free printable template.</span><p class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.willjkdouglas.eisenhower_matrix&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhome">Google Play</a><a class="store" href="https://apps.apple.com/app/id6839258150">App Store</a></p></div>
+</div>
 <!-- apps:start -->
-<a class="app" href="/burnpage/">
+<div class="app">
 <img src="/burnpage/img/card.png" alt="" width="72" height="72">
-<div><b>Burnpage: Write and Burn</b><span>A private writing app: type it, say it or write it by hand, then keep the page or watch your words burn away for good.</span><em>On iPhone now, Android soon · see how it works</em></div>
-</a>
+<div><b><a class="opens" href="/burnpage/">Burnpage: Write and Burn</a></b><span>A private writing app: type it, say it or write it by hand, then keep the page or watch your words burn away for good.</span><p class="stores"><a class="store" href="https://apps.apple.com/app/id6846055578">App Store</a><i>Android soon</i></p></div>
+</div>
 <!-- apps:end -->
 </div>
 
