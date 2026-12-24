@@ -330,6 +330,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image:alt" content="{title}, with a picture from its page">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/_projects/project.css">{schema}
 </head>
 <body>
