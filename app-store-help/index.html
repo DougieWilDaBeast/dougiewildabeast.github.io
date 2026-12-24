@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App store help for indie developers</title>
+<meta name="description" content="Your store listing in 30+ languages, or your Google Play closed-test paperwork done. Fixed prices, from a developer whose first buyers were mostly abroad.">
+<link rel="canonical" href="https://willtoforge.com/app-store-help/">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32">
+<meta property="og:title" content="App store help for indie developers">
+<meta property="og:description" content="Your store listing in 30+ languages, or your Google Play closed-test paperwork done. Fixed prices.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://willtoforge.com/app-store-help/">
+<meta property="og:image" content="https://willtoforge.com/img/og-1200x630.png">
+<style>
+@font-face{font-family:"Sora";src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+/* VOICE everyday work, a small trade offer for developers
+   IDEA a store listing card printed in many languages, like a medicine box label
+   PICTURE a fan of real listing cards from one app, each in a different language
+   COLOUR white, emerald block, pale pink block, black ink
+   TYPE Sora, served from willtoforge.com so the page calls no other site
+   LAYOUT laptop: title and prices left, card fan right in an emerald block; phone: title, fan, prices */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--mute:light-dark(#4a4a4a,#a9c2b6);--em:light-dark(#00a86b,#00a86b);--emk:light-dark(#00804f,#3fd39a);--pk:light-dark(#ffd6e0,#3a1f27);--card:light-dark(#fff,#0b2219);--line:light-dark(#d9d9d9,#1f3d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px}
+p{margin:0 0 14px;max-width:62ch}
+.lede{font-size:19px;color:var(--mute)}
+.top{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.top{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}}
+.fan{background:var(--em);border-radius:6px;position:relative;min-height:500px;overflow:hidden}
+.fan .c{position:absolute;left:50%;top:50%;width:min(360px,86%);background:var(--card);color:var(--ink);border-radius:10px;padding:14px 16px;box-shadow:0 2px 0 rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.08)}
+.c .row{display:flex;gap:12px;align-items:center}
+.c .ic{flex:none;width:44px;height:44px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;background:#0b0b0b}
+.c .ic i{border-radius:2px}
+.c b{display:block;font-size:clamp(13px,3.6vw,15px);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c small{display:block;font-size:13px;color:var(--mute)}
+.fan .tag{position:absolute;left:16px;bottom:14px;color:#fff;font-weight:600;font-size:14px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:12px;margin:22px 0 0}
+.proof div{border-top:2px solid var(--ink);padding-top:8px}
+.proof strong{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.proof span{font-size:14px;color:var(--mute)}
+.pk{background:var(--pk)}
+.offers{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.offers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.o{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column}
+.o h3{font-size:21px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.o .price{font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--emk);white-space:nowrap;margin:6px 0 10px}
+.o .price small{font-size:16px;font-weight:600;color:var(--mute)}
+.o ul{margin:0 0 14px;padding-left:18px}
+.o li{margin-bottom:6px}
+.o .not{font-size:14px;color:var(--mute);margin-top:auto}
+.o a{color:var(--emk);font-weight:600}
+.adds{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+@media(min-width:760px){.adds{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.adds .o .price{font-size:30px}
+.how{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}
+.how div{border-left:3px solid var(--em);padding-left:14px}
+.how b{display:block;font-size:17px;margin-bottom:4px}
+.cta{background:var(--ink);color:var(--bg)}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.btn{display:inline-block;background:var(--em);color:#fff;font-weight:800;font-size:18px;padding:14px 22px;border-radius:6px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+.cta p{margin:0;color:inherit}
+.addr{font-size:15px;opacity:.85;margin-top:8px}
+footer{font-size:14px;color:var(--mute)}
+a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.fan .c{transition:transform .5s ease}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1>10 of my app's first 12 buyers came from outside the UK, Ireland and North America</h1>
+    <p class="lede">I'm Will, an indie app developer in Ireland. My to-do app's Google Play listing is in 70+ languages, and it has paying users on Google Play and the App Store. I'll put your listing into 30+ languages, or do the paperwork that gets a new Google Play account to production.</p>
+    <div class="proof">
+      <div><strong>70+</strong><span>languages on my own Play listing</span></div>
+      <div><strong>19 days</strong><span>from closed test to production</span></div>
+      <div><strong>7</strong><span>countries among those 10 buyers, from India to South Korea</span></div>
+    </div>
+    <p style="margin-top:18px"><a href="https://play.google.com/store/apps/details?id=com.willjkdouglas.eisenhower_matrix">See the app on Google Play</a>, and switch the store language to check the listing. These are one small app's Google Play numbers to 21 December 2026. I can't prove the translations caused the sales, and yours will differ.</p>
+  </div>
+  <div class="fan" id="fan" role="img" aria-label="The same store listing title in seven languages"><span class="tag">My own listing, in languages from my first buyers' countries</span></div>
+</div></section>
+
+<section class="band pk"><div class="wrap">
+  <h2>Two fixed-price jobs</h2>
+  <div class="offers">
+    <div class="o">
+      <h3>Store listing in 30+ languages</h3>
+      <div class="price">€150 <small>one store · €250 both</small></div>
+      <ul>
+        <li>Title, short description and full description (Play), or name, subtitle, keywords and description (App Store)</li>
+        <li>Your main search words chosen the way people in each country type them, not translated word for word</li>
+        <li>Every field checked against the store's length limits before you get it</li>
+        <li>Files ready for Play Console or fastlane, done in 3 days</li>
+      </ul>
+      <p class="not">Not included: translating the app itself, legal text, screenshots. One native-speaker read of your biggest language is an add-on if you have nobody.</p>
+    </div>
+    <div class="o">
+      <h3>Google Play closed test to production</h3>
+      <div class="price">€250 <small>fixed</small></div>
+      <ul>
+        <li>A dated plan for the 12 testers and 14 days new personal accounts need</li>
+        <li>Every App content form answered in one place: data safety, content rating, target audience, app access, ads</li>
+        <li>Your production access application drafted from your real test, plus one re-draft if Google says no</li>
+        <li>Store listing checked against your privacy policy so the two agree</li>
+      </ul>
+      <p class="not">Not included: testers or reviews. You bring the testers; I make sure the paperwork around them is right.</p>
+    </div>
+  </div>
+  <div class="adds">
+    <div class="o">
+      <h3>Release check</h3>
+      <div class="price">€50</div>
+      <p>Five journeys we agree on, run from a clean install on one Android phone. A report with blockers first, steps to reproduce and screenshots. One retest of the blockers.</p>
+    </div>
+    <div class="o">
+      <h3>One-bug fix</h3>
+      <div class="price">€45</div>
+      <p>One bug you can reproduce, in React Native, Expo or Android. One patch, a plain explanation and a test that fails before and passes after. No reproduction, no charge.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="how">
+    <div><b>1. Tell me about the app</b>A store link and a short form: your search words, the words that never change, and where your users are.</div>
+    <div><b>2. Pay up front</b>One payment link at the fixed price. Nothing starts before that, so nobody chases invoices.</div>
+    <div><b>3. Get the files</b>Within 3 days for translation. You upload them, or invite me with the store-presence role only. I never need your password.</div>
+    <div><b>4. See what changed</b>After 30 days I ask for your installs by country, before and after, so we can both see whether it helped.</div>
+  </div>
+  <p style="margin-top:24px">See a sample of each job: <a href="sample-translation.html">translated listing</a>, <a href="sample-closed-test-paperwork.html">closed-test paperwork</a>, <a href="sample-release-check.html">release check</a>, <a href="sample-bug-fix-handover.html">bug fix</a>. Samples use a made-up app.</p>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <div>
+    <h2 style="margin:0">Want your listing in 30+ languages in 3 days?</h2>
+    <p class="addr">Email <span id="addr">willtoforge@gmail.com</span> with your store link, which job you want, and how you found this page.</p>
+  </div>
+  <a class="btn" id="mail" href="mailto:willtoforge@gmail.com?subject=App%20store%20help&amp;body=Store%20link%3A%20%0AWhich%20job%3A%20%0AHow%20I%20found%20you%3A%20">Email me</a>
+</div></section>
+
+<footer class="band"><div class="wrap"><a href="https://willtoforge.com/">WillToForge</a>, Ireland. Fixed prices in euro, paid before work starts. Not affiliated with Google or Apple.</div></footer>
+
+<script>
+{
+  const cards=[
+    ["Eisenhower Matrix: To-Do List","English"],
+    ["Eisenhower-Matrix: To-Do-Liste","Deutsch"],
+    ["Eisenhower Matrix: टू-डू लिस्ट","हिन्दी"],
+    ["Matrice d'Eisenhower : Tâches","Français"],
+    ["艾森豪矩陣：四象限待辦清單","繁體中文"],
+    ["Матрыца Эйзенхаўэра: Справы","Беларуская"],
+    ["아이젠하워 매트릭스: 할 일 목록","한국어"]
+  ];
+  const ic='<span class="ic"><i style="background:#e63946"></i><i style="background:#2f80ed"></i><i style="background:#f2c94c"></i><i style="background:#ddd"></i></span>';
+  const fan=document.getElementById('fan');
+  const n=cards.length;
+  const els=cards.map(([t,l],i)=>{
+    const d=document.createElement('div');d.className='c';
+    d.innerHTML=`<div class="row">${ic}<div><b></b><small></small></div></div>`;
+    d.querySelector('b').textContent=t;d.querySelector('small').textContent=l+' · Productivity';
+    fan.appendChild(d);return d;
+  });
+  const place=()=>{
+    const H=fan.clientHeight,step=Math.min(58,(H-190)/(n-1));
+    els.forEach((d,i)=>{const k=i-(n-1)/2;d.style.transform=`translate(-50%,-50%) translate(${k*(fan.clientWidth<420?3:10)}px,${k*step-24}px) rotate(${k*-2.2}deg)`;d.style.zIndex=i});
+  };
+  const ro=new ResizeObserver(place);ro.observe(fan);place();
+}
+</script>
+</body>
+</html>
