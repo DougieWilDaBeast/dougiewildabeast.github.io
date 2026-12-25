@@ -78,7 +78,7 @@ def page(p: dict, body_html: str, shots: str = "") -> str:
     return TEMPLATE.format(
         title=t, tagline=tag, page_title=html.escape(p["page_title"]), url=url, repo=repo,
         repo_short=f"{owner}/{p['repo']}", status=html.escape(p["status"]), body=body_html,
-        play=play_html(p), film=video_html(p), shots=shots, tag_line=f'\n<p class="lead">{tag}</p>' if shots else "", again=play_html(p) if shots else "", banner=banner_html(p), schema=schema_html(p, url), clips=CLIPS_JS if "<video class=\"clip\"" in body_html else "", crumb="Apps" if p.get("section") == "apps" else "Projects",
+        play=play_html(p), film=video_html(p), shots=shots, hook=f'\n<p class="hook">{html.escape(p["hook"])}</p>' if p.get("hook") else "", tag_line=f'\n<p class="lead">{tag}</p>' if shots else "", again=play_html(p) if shots else "", banner=banner_html(p), schema=schema_html(p, url), clips=CLIPS_JS if "<video class=\"clip\"" in body_html else "", crumb="Apps" if p.get("section") == "apps" else "Projects",
     )
 
 
@@ -234,6 +234,11 @@ def main() -> None:
     for p in cfg["projects"]:
         repo_dir = src / p["repo"]
         _, body = load_readme(repo_dir, p.get("owner", OWNER))
+        if p.get("hook"):  # shown under the title instead, so not a second time in the text
+            line = f'**{p["hook"]}**\n'
+            if line not in body:
+                sys.exit(f"{p['repo']}: README does not have the opening line {line.strip()}")
+            body = body.replace(line, "", 1)
         out = ROOT / p["slug"]
         if out.exists():
             shutil.rmtree(out)
@@ -337,7 +342,7 @@ TEMPLATE = """<!doctype html>
 <div class="wrap">
 <nav><a href="/" class="home"><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span>WillToForge</a><span class="crumb">{crumb}</span></nav>
 <header>
-<h1>{title}</h1>{tag_line}
+<h1>{title}</h1>{hook}{tag_line}
 <p class="status">{status}</p>{play}
 </header>
 <main>{shots}{film}
