@@ -16,6 +16,7 @@ nav .home .ogham{font-size:16px}
 nav .crumb{color:var(--dim)}nav .crumb::before{content:"/";margin-right:12px}
 header{padding:44px 0 8px}
 h1{font:400 clamp(44px,10vw,68px)/1.05 "Instrument Serif",Georgia,serif;margin:0 0 14px;letter-spacing:.3px}
+p.hook{font:400 clamp(26px,6vw,34px)/1.2 "Instrument Serif",Georgia,serif;color:var(--sand);margin:0 0 14px;text-wrap:balance}
 p.lead{font-size:19px;color:var(--mute);margin:0;max-width:640px;text-wrap:balance}
 p.status{display:inline-block;margin:18px 0 0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--sand);font-size:14px;font-weight:600}
 p.play{margin:20px 0 0}
