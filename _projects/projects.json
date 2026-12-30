@@ -1,9 +1,9 @@
 {
-  "home_lastmod": "2026-12-24",
+  "home_lastmod": "2026-12-30",
   "pages": [
     {
       "path": "/about/",
-      "lastmod": "2026-12-23"
+      "lastmod": "2026-12-30"
     },
     {
       "path": "/support/",
@@ -19,7 +19,7 @@
       "page_title": "Burnpage: Write and Burn, a private writing app",
       "hook": "Write it. Burn it. Gone for good.",
       "tagline": "A private writing app: type it, say it or write it by hand, then keep the page or watch your words burn away for good.",
-      "status": "On iPhone now, Android soon",
+      "status": "On iPhone and iPad now, Android soon",
       "card_note": "Android soon",
       "card": {
         "image": "icon.png",
