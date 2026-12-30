@@ -55,6 +55,8 @@ footer .ogham{font-size:18px;display:block;margin-bottom:14px}
 .app .opens{color:var(--cream);text-decoration:none}
 .app .opens::after{content:"";position:absolute;inset:0;border-radius:16px}
 div.app{position:relative}
+.app.video img{width:232px;height:auto;border-radius:10px}
+@media(max-width:600px){.app.video{flex-direction:column}.app.video img{width:100%}}
 .stores{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 0}
 .store{position:relative;background:var(--sand);color:var(--stone-deep);font-weight:600;font-size:15px;line-height:1.3;padding:11px 18px;border-radius:12px;text-decoration:none}
 .store:hover{background:var(--cream)}
@@ -100,6 +102,12 @@ div.app b{flex:1 1 0;min-width:0;align-self:center}div.app span,div.app .stores{
 <li>No ads and no analytics inside the apps.</li>
 <li>Built and supported by the same person who answers the email.</li>
 </ul>
+
+<h2>Videos</h2>
+<a class="app video" href="https://www.youtube.com/watch?v=qTSSLP-ih8E">
+<img src="/media/videos/how-an-app-gets-onto-a-phone.webp" alt="" width="640" height="360" loading="lazy">
+<div><b>How does an app get onto someone's phone?</b><span>Six steps, explained with a jar of jam, and what went wrong when I did it for real. From Uncomplicated, my explainer series.</span><em>Watch on YouTube · under 5 minutes</em></div>
+</a>
 
 <h2>Projects</h2>
 <p class="intro">Bigger experiments and works in progress. These aren't apps to download; each page shows what the project is, how it works and how it's built.</p>
