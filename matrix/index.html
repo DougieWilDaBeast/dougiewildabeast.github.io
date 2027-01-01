@@ -26,28 +26,19 @@ a{color:var(--link);font-weight:600}
 <p>Free on Android and iPhone.</p>
 <a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.willjkdouglas.eisenhower_matrix&amp;referrer=utm_source%3Dyoutube%26utm_medium%3Dshortlink%26utm_campaign%3Dclips">Google Play</a>
 <a class="store" id="apple" href="https://apps.apple.com/app/id6839258150">App Store</a>
-<p id="eu">The iPhone app isn't in EU countries yet. There, you can <a href="/eisenhower-matrix/online/">use the matrix online</a>.</p>
 </main>
 <script>
 // Android goes to Google Play and iPhone to the App Store. Everyone else picks.
 // Add ?from=tiktok (or instagram, pinterest, facebook...) when sharing outside
 // YouTube, so Play can tell them apart. The plain link is the one in YouTube descriptions.
 (function () {
-  // The iPhone app is off sale in the EU. When Apple clears it, set this to false and delete the #eu line above.
-  var OFF_SALE_IN_EU = true;
-  var EU = /^(Europe\/(Vienna|Brussels|Sofia|Zagreb|Nicosia|Prague|Copenhagen|Tallinn|Helsinki|Mariehamn|Paris|Berlin|Busingen|Athens|Budapest|Dublin|Rome|Riga|Vilnius|Luxembourg|Malta|Amsterdam|Warsaw|Lisbon|Bucharest|Bratislava|Ljubljana|Madrid|Stockholm)|Asia\/(Nicosia|Famagusta)|Atlantic\/(Azores|Madeira|Canary)|Africa\/Ceuta)$/;
   var play = document.getElementById('play');
   var apple = document.getElementById('apple');
   var from = (new URLSearchParams(location.search).get('from') || '').toLowerCase();
   if (/^[a-z0-9-]{1,30}$/.test(from)) play.href = play.href.replace('utm_source%3Dyoutube', 'utm_source%3D' + from);
   var ua = navigator.userAgent;
   if (/Android/i.test(ua)) return location.replace(play.href);
-  if (/iPhone|iPod/.test(ua)) {
-    var zone = '';
-    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    // The phone's own time zone, read on the phone and sent nowhere.
-    if (!(OFF_SALE_IN_EU && EU.test(zone))) location.replace(apple.href);
-  }
+  if (/iPhone|iPod/.test(ua)) location.replace(apple.href);
 })();
 </script>
 </body>
