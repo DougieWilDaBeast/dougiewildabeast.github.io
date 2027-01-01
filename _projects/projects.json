@@ -1,5 +1,5 @@
 {
-  "home_lastmod": "2026-12-30",
+  "home_lastmod": "2027-01-01",
   "pages": [
     {
       "path": "/about/",
@@ -153,10 +153,10 @@
       "card": {
         "image": "four-screens.png",
         "box": [
-          48,
-          106,
-          398,
-          456
+          40,
+          94,
+          368,
+          422
         ]
       }
     },
@@ -185,7 +185,7 @@
       "title": "History Manga",
       "page_title": "History Manga: real history as five-minute comics",
       "tagline": "Real history and Irish legend as five-minute scroll-down comics, built from primary sources with a page on what's real in every chapter.",
-      "status": "Fifteen chapters out",
+      "status": "Fifteen chapters out, resting for now",
       "card": {
         "image": "covers.jpg",
         "box": [

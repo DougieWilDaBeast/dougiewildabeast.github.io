@@ -33,7 +33,7 @@
 <main>
 <article>
 <p align="center">
-  <img src="img/four-screens.webp" width="1740" height="932" style="width:100%" alt="Four Bollard screens on a Galaxy S25-sized phone: the sleep screen with the clock and 5 in the digest; the digest glance card; the digest as one line per person or thing, with an urgent favourite's missed call at the top; and a spoken answer from Ask. Below each panel are the seven keys">
+  <img src="img/four-screens.webp" width="1560" height="828" style="width:100%" alt="Four Bollard screens: the digest, with six people on a page, two lines each, and a favourite's missed call marked at the top; an opened line, with Open, Call and Done as words to tap; the end of the digest, which says how much app noise was set aside; and a note. Below each panel are the seven keys">
 </p>
 
 <p><strong>A home screen for Android that turns a smartphone into a calm, sleep-first device:</strong> a
@@ -87,19 +87,22 @@ Android 8.0 or newer, so an old phone from a drawer can be the Bollard.</p>
   a group chat is one line, a favourite is one line across every app, and a feed's three hundred
   posts are a few lines. Everything except favourites can be held off the phone's own shade until
   you choose to look.</li>
+<li><strong>Keys or touch.</strong> Tap a person to open them, tap <em>Open</em>, <em>Call</em> or <em>Done</em>, or swipe to turn a page.
+  Six people fit on a page, the list always ends, and app noise is folded away as a count.</li>
 <li><strong>Favourites break through</strong> with a vibration. So do a few rules for real emergencies: a second
   missed call from the same person within minutes, the same person trying again, or an emergency
   word in a one-to-one message. Unsure cases stay in the digest with the reason on the line.</li>
 <li><strong>Glance cards</strong> on the sleep screen: the next calendar event, what is waiting in the digest, and
   this week's counts.</li>
+<li><strong>Today's tasks</strong>, if you want them: up to five from the
+  <a href="https://willtoforge.com/eisenhower-matrix/">Eisenhower Matrix</a> app on the same phone, overdue first.</li>
 <li><strong>Notes</strong>, kept on the phone and optionally written as Markdown files into a folder you pick,
   such as an Obsidian vault.</li>
 <li><strong>Ask</strong>: one short answer from Mistral, Anthropic, or any OpenAI-compatible endpoint. The key
   stays on the phone.</li>
 <li><strong>The quiet switch</strong> at the top sets the phone's real Do not disturb mode.</li>
 </ul>
-<p><sub>Bollard's own screens at Galaxy S25 size, rendered from the app's code with made-up
-notifications.</sub></p>
+<p><sub>Bollard's own screens, rendered from the app's code with made-up notifications.</sub></p>
 <h2 id="two-phones">Two phones</h2>
 <p>The bigger aim is to carry a small, clean Bollard for a whole day and leave the main phone at home,
 without anyone who needs you failing to reach you.</p>
@@ -121,10 +124,12 @@ without anyone who needs you failing to reach you.</p>
 <li><strong>The break-glass rules are tested against a labelled set</strong> of staged notifications on every
   build: 73 cases, every real emergency caught (recall 1.00), precision 0.90. An optional model
   step can look only at the unsure cases, and can raise one but never hold anything back.</li>
-<li><strong>Simulated users.</strong> Ten scripted personas (a family favourite, a group chat, feed apps flooding,
-  calls and alarms, odd notifications, Ask against a fake model, voice with no speech service)
-  press Bollard's real keys on Android 15 and Android 10 emulators, with fake apps posting the
-  notifications, and report what broke.</li>
+<li><strong>Simulated users.</strong> More than twenty-five scripted personas (a family favourite, a group chat, feed
+  apps flooding, calls and alarms, odd notifications, Ask against a fake model, voice with no speech
+  service) press Bollard's real keys on Android 15 and Android 10 emulators, with fake apps posting
+  the notifications, and report what broke.</li>
+<li><strong>Other people's messages stay private.</strong> A model may sort or shorten a notification only if it runs on
+  the phone or on your own private network, never in the cloud.</li>
 <li><strong>Model output is never trusted.</strong> Summaries are kept only if they are shorter than the message,
   hold no link or address, and show no prompt-injection phrasing; a hostile model's line found on a
   real phone was fixed and retested the same day.</li>
