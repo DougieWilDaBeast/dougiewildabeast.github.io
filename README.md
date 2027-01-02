@@ -15,6 +15,7 @@ The Projects section lists bigger experiments that aren't apps to download. Each
 
 - `_projects/projects.json`: the list: slug, showcase repo, title, one-line tagline, status, and which picture and crop make the card
 - `_projects/build.py`: turns each showcase README into `/<slug>/index.html`, puts light copies of its pictures in `/<slug>/img/` (stills as WebP, GIFs as short silent MP4s), makes `card.png` and the link-preview picture `share.jpg`, and rewrites the cards between the `projects:start` and `projects:end` markers in `index.html` and the whole `sitemap.xml`
+- `strips` in an entry: cuts a wide picture of several phones into single screens with captions, which swipe on a phone (the wide picture is too small to read there). Every other picture opens at full size when tapped
 - `_projects/project.css`: the project pages' styles
 
 To add or refresh one: change `projects.json` if needed, then
