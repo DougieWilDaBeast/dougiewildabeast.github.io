@@ -165,20 +165,36 @@ def place_picture(tag: str, src: Path, out: Path, first: bool) -> str:
                 f'aria-label="{alt}"><source src="img/{stem}.mp4" type="video/mp4"></video>')
     im.convert("RGBA" if "A" in im.getbands() else "RGB").save(out / f"{stem}.webp", quality=88, method=6)
     lazy = "" if first else 'loading="lazy" '
-    return f'<img {lazy}src="img/{stem}.webp" {size} alt="{alt}">'
+    img = f'<img {lazy}src="img/{stem}.webp" {size} alt="{alt}">'
+    # A wide picture is small on a phone, so a tap opens it at full size.
+    return f'<a href="img/{stem}.webp">{img}</a>'
 
 
 def shots_html(p: dict, src: Path, out: Path) -> str:
     """The phone screens cut out of the wide picture, in a row that swipes on a phone."""
-    s = p["shots"]
+    return shots_row(p["shots"], src, out, "screen", "shots")
+
+
+def strip_html(s: dict, src: Path, out: Path) -> str:
+    """The same row, for a wide picture of several phones in the middle of a page. A tap opens a
+    screen at full size."""
+    return shots_row(s, src, out, Path(s["image"]).stem, "shots strip", link=True)
+
+
+def shots_row(s: dict, src: Path, out: Path, stem: str, cls: str, link: bool = False) -> str:
+    if not len(s["boxes"]) == len(s["captions"]) == len(s["alts"]):
+        sys.exit(f"{s['image']}: boxes, captions and alts must be the same length")
     im = Image.open(src / s["image"]).convert("RGB")
     figs = []
     for n, (box, caption) in enumerate(zip(s["boxes"], s["captions"]), 1):
         shot = im.crop(tuple(box))
-        shot.save(out / f"screen-{n}.webp", quality=90, method=6)
-        figs.append(f'<figure><img src="img/screen-{n}.webp" width="{shot.width}" height="{shot.height}" '
-                    f'alt="{html.escape(s["alts"][n - 1])}"><figcaption>{html.escape(caption)}</figcaption></figure>')
-    return '\n<div class="shots" tabindex="0" role="group" aria-label="Screens from the app">\n' + "\n".join(figs) + "\n</div>"
+        shot.save(out / f"{stem}-{n}.webp", quality=90, method=6)
+        pic = (f'<img src="img/{stem}-{n}.webp" width="{shot.width}" height="{shot.height}" '
+               f'alt="{html.escape(s["alts"][n - 1])}">')
+        if link:
+            pic = f'<a href="img/{stem}-{n}.webp">{pic}</a>'
+        figs.append(f'<figure>{pic}<figcaption>{html.escape(caption)}</figcaption></figure>')
+    return f'\n<div class="{cls}" tabindex="0" role="group" aria-label="Screens from the app">\n' + "\n".join(figs) + "\n</div>"
 
 
 def fold(body: str, sections: list) -> str:
@@ -246,12 +262,19 @@ def main() -> None:
         make_card(repo_dir / "images" / p["card"]["image"], p["card"]["box"], out / "img" / "card.png")
         body_html = render(body)
         tags = re.findall(r'<img [^>]*src="img/[^>]*>', body_html)
+        lead = re.search(r'src="img/([^"]+)"', tags[0]).group(1)
+        for s in p.get("strips", []):  # a wide picture of several phones becomes a row that swipes
+            row = strip_html(s, repo_dir / "images", out / "img")
+            body_html, n = re.subn(rf'<p align="center">\s*<img [^>]*src="img/{re.escape(s["image"])}"[^>]*>\s*</p>',
+                                   lambda m: row, body_html)
+            if n != 1:
+                sys.exit(f"{p['repo']}: picture to split not found: {s['image']}")
+        tags = [t for t in tags if t in body_html]
         for n, tag in enumerate(tags):
             body_html = body_html.replace(tag, place_picture(tag, repo_dir / "images", out / "img", n == 0), 1)
-        lead = re.search(r'src="img/([^"]+)"', tags[0]).group(1)
         shots = ""
         if p.get("shots"):  # the screens replace the wide picture, too small to read on a phone
-            body_html = re.sub(r'<p align="center">\s*<img [^>]*>\s*</p>', "", body_html, count=1)
+            body_html = re.sub(r'<p align="center">\s*<a [^>]*><img [^>]*></a>\s*</p>', "", body_html, count=1)
             shots = shots_html(p, repo_dir / "images", out / "img")
             (out / "img" / f"{Path(lead).stem}.webp").unlink()
         body_html = fold(body_html, p.get("fold", []))
@@ -353,7 +376,7 @@ TEMPLATE = """<!doctype html>
 <aside class="repo">
 <p>The code is kept private. This page is also on GitHub at <a href="{repo}">{repo_short}</a>. All rights reserved.</p>
 </aside>
-<footer><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span><a href="/">WillToForge</a> · <a href="mailto:hello@willtoforge.com">hello@willtoforge.com</a></footer>
+<footer><span class="ogham" aria-hidden="true">᚛ᚃᚑᚏᚌᚓ᚜</span><a href="/">WillToForge</a> · <a href="/about/">About Will</a> · <a href="mailto:hello@willtoforge.com">hello@willtoforge.com</a></footer>
 </div>{clips}
 </body>
 </html>
